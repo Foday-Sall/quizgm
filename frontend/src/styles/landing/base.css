@@ -1,0 +1,84 @@
+/*
+ * Undo Tailwind's preflight inside the landing.
+ * The landing is designed on the browser's default styles. Preflight changes line-height (1.5), borders, headings,
+ * links, buttons, lists and images, which shifted every section by a few pixels.
+ * `all: revert` rolls those back to browser defaults. :where() keeps specificity
+ * at zero so every landing rule below still wins. SVGs are skipped because
+ * reverting would also drop their fill/stroke attributes.
+ */
+:where(.qz-landing, .qz-landing *:not(svg, svg *)) {
+    all: revert;
+}
+
+/* Base reset, scoped to landing pages. :where() keeps specificity at zero, like a bare `*`. */
+:where(.qz-landing),
+:where(.qz-landing) * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:
+        'Plus Jakarta Sans',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+    letter-spacing: -0.015em;
+}
+
+/* <html>/<body> rules apply only while a landing page is mounted
+ * (LandingLayout adds .qz-landing-root to <html>). */
+html.qz-landing-root {
+    line-height: normal;
+    font-family: revert;
+    -webkit-text-size-adjust: revert;
+    tab-size: revert;
+    font-feature-settings: revert;
+    font-variation-settings: revert;
+    -webkit-tap-highlight-color: revert;
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #050505;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+}
+
+html.qz-landing-root,
+html.qz-landing-root body,
+html.qz-landing-root #root {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html.qz-landing-root body {
+    position: relative;
+    overflow-x: hidden;
+    /* Transparent (not Tailwind's bg-background): the fixed grid-paper background
+   * sits at a negative z-index and a painted body would cover it. */
+    background-color: transparent;
+    color: inherit;
+    line-height: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.text-center {
+    text-align: center;
+}

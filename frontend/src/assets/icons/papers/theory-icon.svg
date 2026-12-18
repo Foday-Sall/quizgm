@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img">
+  <title>Open book with light bulb idea</title>
+  <g stroke="#000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 188 L50 172 L50 410 L32 428 Z" fill="#7fa1dd"/>
+    <path d="M408 188 L390 172 L390 410 L408 428 Z" fill="#7fa1dd"/>
+    <path d="M50 172 Q138 156 222 190 L222 406 Q138 384 50 410 Z" fill="#cfe0fa"/>
+    <path d="M222 190 Q306 156 390 172 L390 410 Q306 384 222 406 Z" fill="#dbe8fc"/>
+    <path d="M32 428 L50 410 Q138 384 222 406 Q306 384 390 410 L408 428 L408 434 L32 434 Z" fill="#8aaae3"/>
+    <rect x="86" y="198" width="68" height="52" rx="5" fill="#5b9bf0"/>
+  </g>
+  <g stroke="#000" stroke-width="9" stroke-linecap="round">
+    <line x1="88" y1="277" x2="190" y2="277"/>
+    <line x1="88" y1="304" x2="190" y2="304"/>
+    <line x1="88" y1="331" x2="190" y2="331"/>
+    <line x1="88" y1="358" x2="190" y2="358"/>
+    <line x1="256" y1="277" x2="360" y2="277"/>
+    <line x1="256" y1="304" x2="360" y2="304"/>
+  </g>
+  <g stroke="#000" stroke-width="9" stroke-linecap="round">
+    <line x1="307" y1="10" x2="307" y2="32"/>
+    <line x1="256" y1="24" x2="266" y2="42"/>
+    <line x1="356" y1="24" x2="346" y2="42"/>
+    <line x1="217" y1="66" x2="235" y2="76"/>
+    <line x1="397" y1="66" x2="379" y2="76"/>
+    <line x1="203" y1="116" x2="225" y2="116"/>
+    <line x1="389" y1="116" x2="413" y2="116"/>
+  </g>
+  <path d="M305 50 C262 50 238 82 238 116 C238 146 256 160 268 178 C272 186 274 194 275 206 L335 206 C336 194 338 186 342 178 C354 160 372 146 372 116 C372 82 348 50 305 50 Z" fill="#ffd05b" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M258 112 C258 90 272 70 292 64 C276 78 270 96 272 116 C273 130 280 140 288 148 C272 142 258 130 258 112 Z" fill="#f5a623"/>
+  <path d="M286 134 L305 160 L324 134 M305 160 L305 206" stroke="#000" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="279" y="206" width="52" height="22" fill="#f26b2b" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M287 228 L323 228 C321 242 314 248 305 248 C296 248 289 242 287 228 Z" fill="#f26b2b" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+</svg>

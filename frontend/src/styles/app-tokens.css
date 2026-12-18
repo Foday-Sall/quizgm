@@ -1,0 +1,20 @@
+/* Brand tokens on :root for the app pages (auth, learn).
+ * Only app pages (auth, learn) load this file; the landing uses the scoped copy in landing/tokens.css. */
+
+:root {
+    --primary: #ff3e00;
+    --primary-hover: #ff6d43;
+    --secondary: #4d61ff;
+    --secondary-hover: #5e70ff;
+    --accent: #00e0b0;
+    --text: #050505;
+    --bg: #ffffff;
+    --shadow-color: #000000;
+    --pattern-color: rgba(0, 0, 0, 0.12);
+    --cubic-bezier-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    --muted: #4a4a4a;
+    --border: #e5e5e5;
+    --card: #f5f5f0;
+    --radius: 0.5em;
+    --radius-lg: 0.8em;
+}

@@ -1,0 +1,284 @@
+/* Full-screen "day streak" celebration shown after the first quiz of a new day. */
+.streak-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fdf4e3;
+    color: #8a5a20;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', sans-serif;
+    user-select: none;
+}
+.streak-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 16%, rgba(255, 180, 80, 0.16), transparent 34%),
+        radial-gradient(circle at 86% 42%, rgba(255, 150, 70, 0.13), transparent 36%),
+        radial-gradient(circle at 30% 88%, rgba(255, 195, 70, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 30%, #fffaf0 0%, #fcf0d8 56%, #f8e6c0 100%);
+    animation: bg-in 0.6s ease both;
+}
+.streak-stage {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 22px 0;
+}
+.flame-wrap {
+    position: relative;
+    width: 118px;
+    filter: drop-shadow(0 12px 26px rgba(240, 110, 30, 0.45)) drop-shadow(0 3px 8px rgba(240, 110, 30, 0.25));
+    animation: pop-in 0.65s cubic-bezier(0.34, 1.45, 0.5, 1) 0.15s both;
+}
+.flame-halo {
+    position: absolute;
+    inset: -28%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 172, 132, 0.48), transparent 62%);
+    filter: blur(12px);
+}
+.flame-svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.flame-shell {
+    transform-origin: 50% 96%;
+    animation: flame-sway 2.8s ease-in-out infinite alternate;
+}
+.flame-core {
+    transform-origin: 50% 92%;
+    animation: flame-flicker 1.5s ease-in-out infinite;
+}
+.streak-number {
+    margin-top: 4px;
+    font-size: 3.9rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #ffb340 0%, #ef5a1e 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: number-in 0.6s cubic-bezier(0.34, 1.45, 0.5, 1) 0.3s both;
+    font-variant-numeric: tabular-nums;
+}
+.streak-caption {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(160, 100, 30, 0.75);
+    animation: fade-up 0.5s ease 0.48s both;
+}
+.streak-rule,
+.streak-stats {
+    align-self: stretch;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.48));
+    border-radius: 20px;
+    box-shadow: 0 14px 28px -20px rgba(190, 110, 20, 0.55);
+    animation: fade-up 0.55s ease 0.68s both;
+}
+.streak-rule {
+    display: grid;
+    gap: 5px;
+    margin-top: 24px;
+    padding: 15px 17px;
+    text-align: center;
+}
+.streak-rule span {
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a86320;
+}
+.streak-rule p {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #8a5a20;
+}
+.streak-rule small {
+    font-size: 0.7rem;
+    font-weight: 650;
+    line-height: 1.35;
+    color: rgba(138, 90, 32, 0.7);
+}
+.streak-stats {
+    display: flex;
+    align-items: stretch;
+    margin-top: 10px;
+    padding: 11px 0 10px;
+    animation-delay: 1.05s;
+}
+.streak-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+.streak-stat b {
+    font-size: 1.35rem;
+    line-height: 1;
+    background: linear-gradient(180deg, #ffb340, #ef5a1e 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.streak-stat span {
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(138, 90, 32, 0.72);
+}
+.streak-divider {
+    width: 1px;
+    margin: 4px 0;
+    background: rgba(138, 90, 32, 0.2);
+}
+.streak-footer {
+    position: relative;
+    z-index: 1;
+    padding: 0 22px 36px;
+    animation: fade-up 0.5s ease 1.25s both;
+}
+.streak-button {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #fffdf8 0%, #fff3df 100%);
+    color: #d2621f;
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 14px 28px -14px rgba(220, 110, 30, 0.5),
+        0 2px 5px rgba(220, 110, 30, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.2s ease;
+}
+.streak-button:active {
+    transform: scale(0.97);
+}
+.streak-confetti {
+    position: absolute;
+    z-index: 2;
+    top: 36%;
+    left: 50%;
+    pointer-events: none;
+}
+.streak-confetti span {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--color);
+    animation: confetti 1.7s ease-out var(--delay) both;
+}
+.streak-confetti span.strip {
+    width: 4px;
+    height: 10px;
+    border-radius: 2px;
+}
+@keyframes confetti {
+    0% {
+        transform: translate(0, 0) rotate(0) scale(0.6);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    42% {
+        transform: translate(var(--x), calc(var(--y) * -1)) rotate(150deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--end), var(--y)) rotate(320deg) scale(1);
+        opacity: 0;
+    }
+}
+@keyframes pop-in {
+    from {
+        transform: scale(0) rotate(-8deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+@keyframes number-in {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes fade-up {
+    from {
+        transform: translateY(14px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes flame-sway {
+    from {
+        transform: scaleY(1) rotate(-1.1deg);
+    }
+    to {
+        transform: scaleY(1.025) rotate(1.1deg);
+    }
+}
+@keyframes flame-flicker {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    28% {
+        transform: scaleY(1.09) scaleX(0.96) rotate(-2deg);
+    }
+    55% {
+        transform: scaleY(0.96) scaleX(1.04) rotate(1.6deg);
+    }
+    78% {
+        transform: scaleY(1.06) scaleX(0.98) rotate(-1deg);
+    }
+}
+@keyframes bg-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .streak-screen *,
+    .streak-screen::before {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

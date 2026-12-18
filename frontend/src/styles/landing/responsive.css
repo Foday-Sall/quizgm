@@ -1,0 +1,122 @@
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 5rem;
+        text-align: center;
+    }
+
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .study-paths-banner,
+    .subject-cube-banner {
+        grid-column: span 1;
+        padding: 3rem 2rem;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .banner-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .banner-icon-wrapper {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 4rem 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .footer-brand {
+        align-items: center;
+    }
+
+    .footer-nav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        justify-items: center;
+    }
+
+    .footer-nav-group {
+        text-align: center;
+    }
+
+    .footer-nav-group h4 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-copyright {
+        margin-top: 0.5rem;
+        padding-top: 1.5rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .navbar {
+        padding: 0.8rem 0;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        gap: 0.4rem;
+    }
+
+    .logo-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-actions {
+        gap: 0.8rem;
+    }
+
+    .btn-login {
+        font-size: 0.8rem;
+    }
+
+    .btn-primary-sm {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.75rem;
+        border-width: 0.15em;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-animation-container {
+        max-width: 320px;
+        height: 280px;
+        padding: 1rem;
+    }
+
+    #exam-animation {
+        max-width: 220px;
+        max-height: 220px;
+    }
+}

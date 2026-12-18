@@ -1,0 +1,41 @@
+/* Falling confetti shown when a quiz is passed. */
+.confettiContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confettiPiece {
+    position: absolute;
+    top: -10px;
+    will-change: transform;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confettiPiece {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confettiPiece {
+        animation: none;
+    }
+}

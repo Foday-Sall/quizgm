@@ -1,0 +1,38 @@
+/*
+ * Landing design tokens.
+ *
+ * Scoped to .qz-landing instead of :root. The dashboard theme (app.css / shadcn)
+ * also defines --primary, --secondary, --accent, --card, --border and --muted
+ * (as greys, and white/black under .dark). On :root the two sets fought over
+ * load order, which turned the landing page grey. A class selector always beats
+ * :root and the values inherit down to every landing element.
+ */
+.qz-landing {
+    --primary: #ff3e00;
+    --primary-hover: #ff6d43;
+    --secondary: #4d61ff;
+    --secondary-hover: #5e70ff;
+    --accent: #00e0b0;
+    --text: #050505;
+    --bg: #ffffff;
+    --shadow-color: #000000;
+    --pattern-color: rgba(0, 0, 0, 0.12);
+    --cubic-bezier-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    --muted: #4a4a4a;
+    --border: #e5e5e5;
+    --card: #f5f5f0;
+    --radius: 0.5em;
+    --radius-lg: 0.8em;
+
+    /* Used by the navbar user dropdown . */
+    --card-bg: #ffffff;
+    --text-muted: #4a4a4a;
+    --danger: #e74c3c;
+    --border-color: #e5e5e5;
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --radius-md: 0.5em;
+
+    /* The landing is light-only, even if the OS is in dark mode. */
+    color-scheme: light;
+    color: var(--text);
+}

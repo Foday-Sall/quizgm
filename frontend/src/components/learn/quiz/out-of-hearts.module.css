@@ -1,0 +1,292 @@
+/* Out-of-hearts card: Hearty asleep under a night sky while the next heart charges. */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 220ms ease-out both;
+}
+
+.card {
+    position: relative;
+    width: min(400px, calc(100vw - 32px));
+    max-height: calc(100dvh - 40px);
+    overflow: hidden auto;
+    padding: 0 22px 22px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.35),
+        0 2px 6px rgba(15, 23, 42, 0.12);
+    font-family: 'Nunito', system-ui, sans-serif;
+    text-align: center;
+    animation: popIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sky {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 150px;
+    background: linear-gradient(180deg, #1e2a5a 0%, #3b4fa0 70%, #6d83d8 100%);
+}
+
+.sky::after {
+    content: '';
+    position: absolute;
+    inset: auto -10% -40px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.moon {
+    position: absolute;
+    top: 18px;
+    right: 26px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: -8px 4px 0 0 #ffe9a8;
+    transform: rotate(-20deg);
+}
+
+.star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px #fff;
+    animation: twinkle 2.2s ease-in-out infinite;
+}
+
+.buddy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin-top: 26px;
+}
+
+.title {
+    margin: 4px 0 0;
+    color: #111827;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.sub {
+    margin: 4px 0 0;
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff1ec;
+    color: #9a2b00;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.timer strong {
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    color: #ff3e00;
+}
+
+.timerIcon {
+    width: 18px;
+    height: 18px;
+    animation: tick 1s steps(2) infinite;
+}
+
+.bar {
+    position: relative;
+    height: 12px;
+    margin: 16px 4px 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f1f3f7;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: inherit;
+    background: repeating-linear-gradient(-45deg, #ff6a3d 0 10px, #ff3e00 10px 20px);
+    background-size: 28px 28px;
+    transition: width 800ms ease;
+    animation: stripes 1s linear infinite;
+}
+
+.slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.slot {
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.slotEmpty,
+.slotFull {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.slotEmpty {
+    color: #d7dbe3;
+}
+
+.slotFull {
+    color: #ff3e00;
+}
+
+/* The fill grows from the bottom; the heart inside stays put so it looks like it is filling up. */
+.slotFill {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    transition: height 800ms ease;
+}
+
+.slotFilling {
+    animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+.tip {
+    margin: 14px 6px 0;
+    color: #8a8f99;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.primary,
+.secondary {
+    display: inline-flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 16px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition:
+        transform 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.primary {
+    border: 0;
+    background: #4d80ff;
+    color: #fff;
+    box-shadow: 0 5px 0 #2f5fd8;
+}
+
+.secondary {
+    border: 2px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    box-shadow: 0 4px 0 #e5e7eb;
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.9);
+    }
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.6);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tick {
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes stripes {
+    to {
+        background-position: 28px 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.18);
+    }
+    30% {
+        transform: scale(0.96);
+    }
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .backdrop,
+    .card,
+    .star,
+    .timerIcon,
+    .barFill,
+    .slotFilling {
+        animation: none;
+    }
+}

@@ -1,0 +1,34 @@
+# cp .env.example .env, set DATABASE_PASSWORD, then: docker compose up --build  ->  http://localhost:8080
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: quizgm
+      POSTGRES_USER: quizgm
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quizgm"]
+      interval: 5s
+      retries: 12
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/quizgm
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - avatars:/app/data/avatars
+
+volumes:
+  db:
+  avatars:

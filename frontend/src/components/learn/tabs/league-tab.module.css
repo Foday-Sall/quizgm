@@ -1,0 +1,298 @@
+/* League tab: clean Google-style surface. White background, hairline dividers, blue accent, no heavy shadows. */
+
+.root {
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #e8eaed;
+    --hover: #f8f9fa;
+    --blue: #1a73e8;
+    --blue-tint: #e8f0fe;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 12px 40px;
+    color: var(--ink);
+    font-family: 'Google Sans', Roboto, 'Segoe UI', system-ui, sans-serif;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.heading {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 4px 20px;
+}
+
+.rankBox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: var(--blue-tint);
+    text-align: right;
+}
+
+.rankBox span {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.rankBox strong {
+    color: var(--blue);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* List rows */
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 28px 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    transition: background 120ms;
+}
+
+.list .row:last-child {
+    border-bottom: 0;
+}
+
+.list .row:hover {
+    background: var(--hover);
+}
+
+.rank {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.topRank {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.name {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.youTag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.xp {
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.xp small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.me {
+    background: var(--blue-tint);
+}
+
+.list .row.me:hover {
+    background: var(--blue-tint);
+}
+
+/* Your position, shown below the list when you are outside the top ten */
+.outside {
+    margin-top: 16px;
+    border: 1px solid var(--blue);
+    border-radius: 16px;
+}
+
+/* Locked state */
+.locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 48px 16px 24px;
+    text-align: center;
+}
+
+.lead {
+    margin: 0;
+    max-width: 320px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.progress {
+    width: 100%;
+    max-width: 280px;
+    height: 6px;
+    margin-top: 16px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--blue);
+}
+
+.count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.button {
+    display: inline-flex;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 160ms, box-shadow 160ms;
+}
+
+.button:hover {
+    background: #1765cc;
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+    .row { grid-template-columns: 22px 32px 1fr auto; gap: 8px; padding: 8px 10px; }
+    .avatar { width: 32px; height: 32px; }
+}
+
+/* Top three: three flat cards, first place slightly taller. */
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.podiumCard {
+    flex: 1;
+    max-width: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 10px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.podiumFirst {
+    padding-top: 20px;
+    border-color: #fbbc04;
+}
+
+.podiumCard.me {
+    background: var(--blue-tint);
+    border-color: var(--blue);
+}
+
+.medal {
+    width: 56px;
+    height: 56px;
+}
+
+.podiumFirst .medal {
+    width: 68px;
+    height: 68px;
+}
+
+.podiumName {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.podiumXp {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+}

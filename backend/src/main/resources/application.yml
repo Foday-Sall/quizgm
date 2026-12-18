@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: quizgm
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/quizgm}
+    username: ${DATABASE_USER:quizgm}
+    password: ${DATABASE_PASSWORD:}
+  session:
+    jdbc:
+      initialize-schema: never
+      cleanup-cron: "0 */10 * * * *"
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  web:
+    resources:
+      # The built frontend (frontend/ builds into ../dist) plus the bundled paper images.
+      static-locations: file:${quizgm.frontend-dir}/,classpath:/static/
+      cache:
+        cachecontrol:
+          max-age: 30d
+          cache-public: true
+
+server:
+  port: ${PORT:8080}
+  # Set FORWARD_HEADERS=native behind nginx so rate limits see the real client address.
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+  servlet:
+    session:
+      timeout: 2d
+      cookie:
+        name: QUIZGM_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+
+# Every value can be set by environment variable, e.g. QUIZGM_GOOGLE_CLIENT_ID.
+quizgm:
+  app-url: ""
+  frontend-dir: ../dist
+  avatar-dir: ./data/avatars
+  timezone: Africa/Banjul
+  code-secret: ""
+  google-client-id: ""
+  google-client-secret: ""
+  turnstile-site-key: ""
+  turnstile-secret: ""
+  resend-api-key: ""
+  resend-from: ""
+  mail-from-name: Quiz Gm
+  log-email-codes: false
+  admin-email: ""
+  admin-password: ""

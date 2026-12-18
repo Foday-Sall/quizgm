@@ -1,0 +1,1466 @@
+[
+  {
+    "subject": "english",
+    "topicId": "english-parts-of-speech",
+    "title": "Parts of Speech",
+    "description": "Learn the basic building blocks of sentences",
+    "order": 1,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-singular-and-plural-nouns",
+    "title": "Singular and Plural Nouns",
+    "description": "Master noun forms and pluralization rules",
+    "order": 2,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-vocabulary-language-registers",
+    "title": "Vocabulary / Language Registers",
+    "description": "Expand your vocabulary and understand language levels",
+    "order": 3,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-the-sentence",
+    "title": "The Sentence",
+    "description": "Understand sentence structure and types",
+    "order": 4,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-synonyms",
+    "title": "Synonyms",
+    "description": "Learn words with similar meanings",
+    "order": 5,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-antonyms",
+    "title": "Antonyms",
+    "description": "Learn words with opposite meanings",
+    "order": 6,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-the-article",
+    "title": "The Article",
+    "description": "Master a, an, and the",
+    "order": 7,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-the-genitive",
+    "title": "The Genitive",
+    "description": "Learn possessive forms and ownership",
+    "order": 8,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-homophones",
+    "title": "Homophones",
+    "description": "Master words that sound alike but have different meanings",
+    "order": 9,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-common-mistakes-in-english",
+    "title": "Common Mistakes in English",
+    "description": "Identify and avoid frequent errors",
+    "order": 10,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-question-tags",
+    "title": "Question Tags",
+    "description": "Learn to use question tags effectively",
+    "order": 11,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-punctuation",
+    "title": "Punctuation",
+    "description": "Master commas, periods, and other punctuation marks",
+    "order": 12,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-spelling-and-dictation",
+    "title": "Spelling and Dictation",
+    "description": "Improve your spelling and listening skills",
+    "order": 13,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-essay-and-letter-writing",
+    "title": "Essay and Letter Writing",
+    "description": "Learn to write essays and formal letters",
+    "order": 14,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-approach-to-comprehension",
+    "title": "Approach to Comprehension",
+    "description": "Strategies for understanding reading passages",
+    "order": 15,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-summary",
+    "title": "Summary Writing",
+    "description": "Learn to write concise summaries",
+    "order": 16,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-subject-and-verb-agreement",
+    "title": "Subject and Verb Agreement",
+    "description": "Master subject-verb agreement rules",
+    "order": 17,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-special-verb-usage",
+    "title": "Special Verb Usage",
+    "description": "Learn irregular and special verb forms",
+    "order": 18,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-direct-and-indirect-speech",
+    "title": "Direct and Indirect Speech",
+    "description": "Convert between direct and reported speech",
+    "order": 19,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-tenses",
+    "title": "Tenses",
+    "description": "Master all English tenses",
+    "order": 20,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-collocations",
+    "title": "Collocations",
+    "description": "Learn words that commonly go together",
+    "order": 21,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-idioms",
+    "title": "Idioms",
+    "description": "Understand common English idioms and phrases",
+    "order": 22,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-phrasal-verbs",
+    "title": "Phrasal Verbs",
+    "description": "Master verbs with prepositions and adverbs",
+    "order": 23,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-figures-of-speech",
+    "title": "Figures of Speech",
+    "description": "Learn metaphors, similes, and other literary devices",
+    "order": 24,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-words-often-misapplied",
+    "title": "Words Often Misapplied",
+    "description": "Correct usage of commonly confused words",
+    "order": 25,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-active-and-passive-voice",
+    "title": "Active and Passive Voice",
+    "description": "Learn to convert between active and passive voice",
+    "order": 26,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-clauses-and-phrases",
+    "title": "Clauses and Phrases",
+    "description": "Understand the building blocks of sentences",
+    "order": 27,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-conditional-sentences",
+    "title": "Conditional Sentences",
+    "description": "Master if-clauses and conditionals",
+    "order": 28,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-conjunctions",
+    "title": "Conjunctions",
+    "description": "Connect words, phrases, and clauses",
+    "order": 29,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-determiners",
+    "title": "Determiners",
+    "description": "Learn articles, demonstratives, quantifiers",
+    "order": 30,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-modals",
+    "title": "Modal Verbs",
+    "description": "Express ability, possibility, permission, obligation",
+    "order": 31,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-prepositions",
+    "title": "Prepositions",
+    "description": "Master prepositions of time, place, movement",
+    "order": 32,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-pronouns",
+    "title": "Pronouns",
+    "description": "Personal, relative, reflexive, demonstrative pronouns",
+    "order": 33,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-reported-speech",
+    "title": "Reported Speech",
+    "description": "Convert direct speech to indirect speech",
+    "order": 34,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "english",
+    "topicId": "english-sentence-transformation",
+    "title": "Sentence Transformation",
+    "description": "Rewrite sentences without changing meaning",
+    "order": 35,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-numbers-and-numeration",
+    "title": "Numbers and Numeration",
+    "description": "Practise number systems, place value, operations, factors, multiples and numeration.",
+    "order": 1,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-set-theory",
+    "title": "Set Theory",
+    "description": "Learn sets, notation, subsets, union, intersection, complements and Venn diagrams.",
+    "order": 2,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-fractions",
+    "title": "Fractions",
+    "description": "Understand equivalent fractions, operations, mixed numbers and applications.",
+    "order": 3,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-decimals",
+    "title": "Decimals",
+    "description": "Work with decimal place value, operations, conversion and approximation.",
+    "order": 4,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-index-notation",
+    "title": "Index Notation",
+    "description": "Use powers, roots and the laws of indices in numerical and algebraic expressions.",
+    "order": 5,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-percentage",
+    "title": "Percentage",
+    "description": "Calculate percentages, percentage change, discounts and everyday applications.",
+    "order": 6,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-profit-and-loss",
+    "title": "Profit and Loss",
+    "description": "Solve problems involving cost price, selling price, profit, loss and percentages.",
+    "order": 7,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-interest-and-hire-purchase",
+    "title": "Simple Interest, Compound Interest and Hire Purchase",
+    "description": "Apply financial arithmetic to interest, repayments, deposits and hire-purchase plans.",
+    "order": 8,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-standard-form",
+    "title": "Standard Form",
+    "description": "Write, compare and calculate with numbers in scientific notation.",
+    "order": 9,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-equations",
+    "title": "Equations",
+    "description": "Solve linear equations and translate simple statements into equations.",
+    "order": 10,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-simplification-expansion-factorisation",
+    "title": "Simplification, Expansion and Factorisation",
+    "description": "Manipulate algebraic expressions using like terms, brackets and factors.",
+    "order": 11,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-inequality-equations",
+    "title": "Inequality Equations",
+    "description": "Solve and represent simple inequalities on number lines.",
+    "order": 12,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-simultaneous-equations",
+    "title": "Simultaneous Equations",
+    "description": "Solve pairs of linear equations using substitution and elimination.",
+    "order": 13,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-changing-the-subject-of-a-formula",
+    "title": "Changing the Subject of a Formula",
+    "description": "Rearrange formulas to make a specified variable the subject.",
+    "order": 14,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-integers",
+    "title": "Integers",
+    "description": "Operate with positive and negative integers on number lines and in applications.",
+    "order": 15,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-angles",
+    "title": "Angles",
+    "description": "Identify, measure and calculate angles using geometric relationships.",
+    "order": 16,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-triangles",
+    "title": "Triangles",
+    "description": "Classify triangles and use their angle, side and area properties.",
+    "order": 17,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-quadrilaterals",
+    "title": "Quadrilaterals",
+    "description": "Recognise quadrilaterals and use their angle, side and area properties.",
+    "order": 18,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-pythagoras-theorem",
+    "title": "Pythagoras’ Theorem",
+    "description": "Find missing sides in right-angled triangles using Pythagoras’ theorem.",
+    "order": 19,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-bearing",
+    "title": "Bearing",
+    "description": "Read and calculate three-figure bearings and directions between points.",
+    "order": 20,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-probability",
+    "title": "Probability",
+    "description": "Calculate and interpret simple theoretical and experimental probabilities.",
+    "order": 21,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-statistics",
+    "title": "Statistics",
+    "description": "Organise data and calculate averages, range and frequency information.",
+    "order": 22,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-construction",
+    "title": "Construction",
+    "description": "Use ruler and compass methods for geometric constructions.",
+    "order": 23,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-bar-chart-and-pie-chart",
+    "title": "Bar Chart and Pie Chart",
+    "description": "Represent and interpret data using bar charts and pie charts.",
+    "order": 24,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-graphs",
+    "title": "Graphs",
+    "description": "Plot, read and interpret coordinates, tables and straight-line graphs.",
+    "order": 25,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-measurement",
+    "title": "Measurement",
+    "description": "Use standard units and calculate lengths, perimeter, area, volume and time.",
+    "order": 26,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-line-symmetry",
+    "title": "Line Symmetry",
+    "description": "Identify lines of symmetry and reflect shapes across a mirror line.",
+    "order": 27,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "maths",
+    "topicId": "maths-ratio-proportion-rate-and-travel-graph",
+    "title": "Ratio, Proportion, Rate and Travel Graph",
+    "description": "Solve practical problems involving ratios, proportion, rates, speed and travel graphs.",
+    "order": 28,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-what-is-science",
+    "title": "What is Science?",
+    "description": "Introduction to the scientific method and inquiry",
+    "order": 1,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-measurement",
+    "title": "Measurement",
+    "description": "Learn about units, tools, and techniques of measurement",
+    "order": 2,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-matter",
+    "title": "Matter",
+    "description": "Understand states of matter and properties",
+    "order": 3,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-energy",
+    "title": "Energy",
+    "description": "Explore different forms of energy and transformations",
+    "order": 4,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-sense-organs",
+    "title": "Sense Organs",
+    "description": "Learn about the human sensory system",
+    "order": 5,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-nutrition",
+    "title": "Nutrition",
+    "description": "Understand food groups and balanced diet",
+    "order": 6,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-germs",
+    "title": "Germs",
+    "description": "Learn about microorganisms and diseases",
+    "order": 7,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-drugs",
+    "title": "Drugs",
+    "description": "Understand medicine, drugs, and their effects",
+    "order": 8,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-ecology",
+    "title": "Ecology",
+    "description": "Study relationships between organisms and environment",
+    "order": 9,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-forces",
+    "title": "Forces",
+    "description": "Understand push, pull, and motion",
+    "order": 10,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-elements",
+    "title": "Elements",
+    "description": "Introduction to chemical elements and periodic table",
+    "order": 11,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-mixtures",
+    "title": "Mixtures",
+    "description": "Learn about mixtures and separation techniques",
+    "order": 12,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-air",
+    "title": "Air",
+    "description": "Understand composition and properties of air",
+    "order": 13,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-water",
+    "title": "Water",
+    "description": "Learn about water cycle and properties",
+    "order": 14,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-cells",
+    "title": "Cells",
+    "description": "Learn about cell structure and function",
+    "order": 15,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-human-organs",
+    "title": "Human Organs",
+    "description": "Study major human organ systems",
+    "order": 16,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-burning-and-rusting",
+    "title": "Burning and Rusting",
+    "description": "Learn about chemical reactions",
+    "order": 17,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-solutions",
+    "title": "Solutions",
+    "description": "Understand solutions, solubility, and separation",
+    "order": 18,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-ict",
+    "title": "ICT",
+    "description": "Introduction to Information and Communication Technology",
+    "order": 19,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-classification-of-organisms",
+    "title": "Classification of Organisms",
+    "description": "Learn about how living things are classified",
+    "order": 20,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-flowering-plants-g8",
+    "title": "Flowering Plants",
+    "description": "Study flowering plants and their parts",
+    "order": 21,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-machines-g8",
+    "title": "Machines",
+    "description": "Learn about simple machines and work",
+    "order": 22,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-ict-g8",
+    "title": "Information, Communication, and Technology (ICT)",
+    "description": "Learn about computers and technology",
+    "order": 23,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-solutions-g8",
+    "title": "Solutions",
+    "description": "Learn about solutions, solubility, and separation",
+    "order": 24,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-human-organs-systems-g8",
+    "title": "Human Organs and Systems",
+    "description": "Study human body systems",
+    "order": 25,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-conservation-g8",
+    "title": "Conservation and Environment",
+    "description": "Learn about protecting our environment",
+    "order": 26,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-sanitation-g8",
+    "title": "Sanitation",
+    "description": "Learn about hygiene and sanitation",
+    "order": 27,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-cells-g8",
+    "title": "Cells",
+    "description": "Learn about cells",
+    "order": 28,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-the-microscope-g8",
+    "title": "The Microscope",
+    "description": "Learn about microscopes",
+    "order": 29,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-plant-cell-animal-cell-g8",
+    "title": "Plant Cell vs Animal Cell",
+    "description": "Compare cells",
+    "order": 30,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-special-cells-g8",
+    "title": "Special Cells in the Human Body",
+    "description": "Study specialized cells",
+    "order": 31,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-microorganisms-g8",
+    "title": "Microorganisms",
+    "description": "Learn about amoeba, paramecium, bacteria, viruses",
+    "order": 32,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-common-invertebrates-g8",
+    "title": "Common Invertebrates",
+    "description": "Study cockroach, spider, earthworm",
+    "order": 33,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-classify-flowering-plants-g8",
+    "title": "Classification of Flowering Plants",
+    "description": "Classify flowering plants",
+    "order": 34,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-parts-plant-g8",
+    "title": "Parts of a Flowering Plant",
+    "description": "Identify plant parts",
+    "order": 35,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-plant-processes-g8",
+    "title": "Pollination, Transpiration, Photosynthesis",
+    "description": "Learn plant processes",
+    "order": 36,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-seed-germination-g8",
+    "title": "Seed Germination and Dispersal",
+    "description": "How seeds grow and spread",
+    "order": 37,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-mineral-elements-g8",
+    "title": "Mineral Elements for Plant Growth",
+    "description": "Plant nutrition",
+    "order": 38,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-levers-g8",
+    "title": "Levers",
+    "description": "Learn about levers",
+    "order": 39,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-pulleys-g8",
+    "title": "Pulleys",
+    "description": "Learn about pulleys",
+    "order": 40,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-inclined-planes-g8",
+    "title": "Inclined Planes",
+    "description": "Study inclined planes",
+    "order": 41,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-wedges-g8",
+    "title": "Wedges",
+    "description": "Learn about wedges",
+    "order": 42,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-wheel-axle-g8",
+    "title": "Wheel and Axle",
+    "description": "Study wheel and axle",
+    "order": 43,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-power-work-g8",
+    "title": "Power and Work Done",
+    "description": "Learn about work and power",
+    "order": 44,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-moments-g8",
+    "title": "Moments",
+    "description": "Study moments and forces",
+    "order": 45,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-computer-ict-g8",
+    "title": "Computers and ICT",
+    "description": "Learn about technology",
+    "order": 46,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-soluble-insoluble-g8",
+    "title": "Soluble and Insoluble Substances",
+    "description": "Learn about solubility",
+    "order": 47,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-solubility-g8",
+    "title": "Solubility",
+    "description": "Understand solubility",
+    "order": 48,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-evaporation-g8",
+    "title": "Evaporation and Crystallization",
+    "description": "Separation techniques",
+    "order": 49,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-burning-rusting-g8",
+    "title": "Burning and Rusting",
+    "description": "Chemical changes",
+    "order": 50,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-circulatory-g8",
+    "title": "Circulatory System",
+    "description": "Study circulation",
+    "order": 51,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-excretory-g8",
+    "title": "Excretory System",
+    "description": "Study excretion",
+    "order": 52,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-skeletal-g8",
+    "title": "Skeletal System",
+    "description": "Study skeleton",
+    "order": 53,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-respiratory-g8",
+    "title": "Respiratory System",
+    "description": "Study breathing",
+    "order": 54,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-nervous-g8",
+    "title": "Nervous System",
+    "description": "Study nerves",
+    "order": 55,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-digestive-g8",
+    "title": "Digestive System",
+    "description": "Study digestion",
+    "order": 56,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-dentition-g8",
+    "title": "Dentition",
+    "description": "Study teeth types",
+    "order": 57,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-reproductive-g8",
+    "title": "Reproductive System",
+    "description": "Study reproduction",
+    "order": 58,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-environment-g8",
+    "title": "Environmental Conservation",
+    "description": "Protect environment",
+    "order": 59,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-hygiene-g8",
+    "title": "Hygiene and Sanitation",
+    "description": "Learn cleanliness",
+    "order": 60,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-classification-of-animals",
+    "title": "Classification of Animals",
+    "description": "Vertebrates and invertebrates",
+    "order": 61,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-matter-g9",
+    "title": "Matter",
+    "description": "Properties of matter",
+    "order": 62,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-atoms-atomic-structure-g9",
+    "title": "Atoms and Atomic Structure",
+    "description": "Understand atoms",
+    "order": 63,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-elements-properties-g9",
+    "title": "Properties of Elements",
+    "description": "Study elements",
+    "order": 64,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-periodic-table-g9",
+    "title": "The Periodic Table",
+    "description": "Learn periodic table",
+    "order": 65,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-transition-metals-g9",
+    "title": "Transition Metals",
+    "description": "Study transition metals",
+    "order": 66,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-chemical-equations-g9",
+    "title": "Chemical Equations",
+    "description": "Balance equations",
+    "order": 67,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-energy-g9",
+    "title": "Energy",
+    "description": "Forms of energy",
+    "order": 68,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-magnetism-g9",
+    "title": "Magnetism",
+    "description": "Magnetic fields",
+    "order": 69,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-pressure-g9",
+    "title": "Pressure",
+    "description": "Pressure in solids, liquids, gases",
+    "order": 70,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-chemical-changes-g9",
+    "title": "Chemical Changes",
+    "description": "Chemical reactions",
+    "order": 71,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-food-g9",
+    "title": "Food",
+    "description": "Nutrition and food safety",
+    "order": 72,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-vertebrates-g9",
+    "title": "Vertebrates",
+    "description": "Animals with backbones",
+    "order": 73,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-invertebrates-g9",
+    "title": "Invertebrates",
+    "description": "Animals without backbones",
+    "order": 74,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-heat-energy-g9",
+    "title": "Heat Energy",
+    "description": "Heat and temperature",
+    "order": 75,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-light-energy-g9",
+    "title": "Light Energy",
+    "description": "Light properties",
+    "order": 76,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-sound-energy-g9",
+    "title": "Sound Energy",
+    "description": "Sound waves",
+    "order": 77,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-electricity-g9",
+    "title": "Electrical Energy",
+    "description": "Learn about electricity",
+    "order": 78,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-magnetism-sub-g9",
+    "title": "Magnetism",
+    "description": "Study magnetism",
+    "order": 79,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-pressure-sub-g9",
+    "title": "Pressure",
+    "description": "Study pressure",
+    "order": 80,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-acids-bases-g9",
+    "title": "Acids, Bases, Salts, Water",
+    "description": "Study acids and bases",
+    "order": 81,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-food-classes-g9",
+    "title": "Classes of Food",
+    "description": "Food groups",
+    "order": 82,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "science",
+    "topicId": "science-food-safety-g9",
+    "title": "Food Contamination",
+    "description": "Food safety",
+    "order": 83,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-1-introduction-to-ses",
+    "title": "Introduction to S.E.S.",
+    "description": "Study S.E.S., Geography, Civics, History, historical sources, and time terms.",
+    "order": 1,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-2-ancient-empires-of-west-africa",
+    "title": "Ancient Empires of West Africa",
+    "description": "Learn about Ghana, Mali, Songhai, and the Trans-Saharan Trade.",
+    "order": 2,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-3-ethnic-groups-in-the-gambia",
+    "title": "Ethnic Groups in The Gambia",
+    "description": "Study the ethnic groups, migrations, settlements, languages, and cultures of The Gambia.",
+    "order": 3,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-4-political-and-social-structures",
+    "title": "Political and Social Structures",
+    "description": "Learn how ethnic communities organise kinship, leadership, settlements, classes, and age groups.",
+    "order": 4,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-5-acculturation-and-inter-ethnic-group-relationships",
+    "title": "Acculturation and Inter-Ethnic Relationships",
+    "description": "Study cultural exchange, joking relationships, tolerance, mediation, and unity.",
+    "order": 5,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-6-traditional-beliefs-and-their-interpretations",
+    "title": "Traditional Beliefs and Their Interpretations",
+    "description": "Learn about traditional beliefs, taboos, totems, customs, norms, and values.",
+    "order": 6,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-7-traditional-religion-and-mode-of-worship",
+    "title": "Traditional Religion and Mode of Worship",
+    "description": "Study African Traditional Religion, sacred places, worship, traditional medicine, and practitioners.",
+    "order": 7,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-8-islam-and-christianity-in-the-gambia",
+    "title": "Islam and Christianity in The Gambia",
+    "description": "Study the arrival, spread, beliefs, practices, and influence of Islam and Christianity in The Gambia.",
+    "order": 8,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-9-the-gambia-position-size-and-extent",
+    "title": "The Gambia: Position, Size and Extent",
+    "description": "Learn the position, size, shape, boundaries, and extent of The Gambia.",
+    "order": 9,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-10-the-gambian-economy",
+    "title": "The Gambian Economy",
+    "description": "Study economic activities, resources, production, employment, and development in The Gambia.",
+    "order": 10,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-11-trade",
+    "title": "Trade",
+    "description": "Learn about trade, markets, imports, exports, trade routes, and trading activities.",
+    "order": 11,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-12-natural-physical-regions-features-of-the-gambia",
+    "title": "Natural and Physical Regions and Features of The Gambia",
+    "description": "Study the natural regions, rivers, relief, soils, vegetation, and physical features of The Gambia.",
+    "order": 12,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-13-traditional-music-songs-stories-and-proverbs",
+    "title": "Traditional Music, Songs, Stories and Proverbs",
+    "description": "Explore traditional music, songs, oral stories, proverbs, performers, and their social importance.",
+    "order": 13,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-14-masquerades-lanterns-dances-and-folk-lore",
+    "title": "Masquerades, Lanterns, Dances and Folk-lore",
+    "description": "Study traditional masquerades, lanterns, dances, folk-lore, performances, and cultural meanings.",
+    "order": 14,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-15-traditional-dresses-and-hairstyles",
+    "title": "Traditional Dresses and Hairstyles",
+    "description": "Learn about traditional clothing, hairstyles, materials, occasions, and cultural identity.",
+    "order": 15,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-7-chapter-16-traditional-ceremonies-in-the-gambia",
+    "title": "Traditional Ceremonies in The Gambia",
+    "description": "Study traditional ceremonies, their stages, participants, purposes, and cultural importance.",
+    "order": 16,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-17-family-systems-types-and-structures-in-the-gambia",
+    "title": "Family Systems: Types and Structures in The Gambia",
+    "description": "Study family systems, types, structures, relationships, roles, and responsibilities in The Gambia.",
+    "order": 17,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-18-population-issues",
+    "title": "Population Issues",
+    "description": "Learn about population distribution, growth, migration, density, and population-related issues.",
+    "order": 18,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-19-health-issues-in-the-gambia",
+    "title": "Health Issues in The Gambia",
+    "description": "Study health, diseases, prevention, healthcare services, sanitation, and health issues in The Gambia.",
+    "order": 19,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-20-tourism",
+    "title": "Tourism",
+    "description": "Learn about tourism resources, attractions, benefits, challenges, and tourism development.",
+    "order": 20,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-21-weather-and-climate",
+    "title": "Weather and Climate",
+    "description": "Study weather elements, climate, instruments, seasons, and factors affecting weather and climate.",
+    "order": 21,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-8-chapter-22-population-and-environment",
+    "title": "Population and Environment",
+    "description": "Explore relationships between population, natural resources, environmental change, and conservation.",
+    "order": 22,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-9-chapter-23-the-solar-system",
+    "title": "The Solar System",
+    "description": "Study the planets, satellites, Earth movements, latitude, longitude, and the structure of the Earth.",
+    "order": 23,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-9-chapter-24-map-interpretation",
+    "title": "Map Interpretation",
+    "description": "Learn map types, scales, directions, settlement patterns, symbols, and contour lines.",
+    "order": 24,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-9-chapter-25-the-gambias-early-contacts-with-the-wider-world",
+    "title": "The Gambia’s Early Contacts with the Wider World",
+    "description": "Study early European contacts, explorers, trade, slavery, abolition, and colonial expansion.",
+    "order": 25,
+    "difficulty": "intermediate"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-9-chapter-26-the-scramble-for-and-partition-of-africa",
+    "title": "The Scramble for and Partition of Africa",
+    "description": "Study the Berlin Conference, colonialism, resistance, colonial administration, and the effects of colonial rule.",
+    "order": 26,
+    "difficulty": "intermediate"
+  },
+  {
+    "subject": "ses",
+    "topicId": "ses-grade-9-chapter-27-nationalism-period-towards-independence",
+    "title": "Nationalism and the Period Towards Independence",
+    "description": "Learn about nationalism, Pan-Africanism, political parties, independence, and Gambian nationalist leaders.",
+    "order": 27,
+    "difficulty": "intermediate"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-soil-science",
+    "title": "Soil Science",
+    "description": "Learn about soil types, composition, and fertility",
+    "order": 1,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-crop-production",
+    "title": "Crop Production",
+    "description": "Understand planting, growing, and harvesting crops",
+    "order": 2,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-livestock-farming",
+    "title": "Livestock Farming",
+    "description": "Study animal husbandry and care",
+    "order": 3,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-agricultural-tools",
+    "title": "Agricultural Tools",
+    "description": "Learn about farm tools and equipment",
+    "order": 4,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-irrigation",
+    "title": "Irrigation",
+    "description": "Understand irrigation methods and water management",
+    "order": 5,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-pest-and-disease-control",
+    "title": "Pest and Disease Control",
+    "description": "Learn to manage crop pests and diseases",
+    "order": 6,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-farm-management",
+    "title": "Farm Management",
+    "description": "Study planning and managing farm operations",
+    "order": 7,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-agricultural-economics",
+    "title": "Agricultural Economics",
+    "description": "Understand farming as a business",
+    "order": 8,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-climate-and-agriculture",
+    "title": "Climate and Agriculture",
+    "description": "Learn how climate affects farming",
+    "order": 9,
+    "difficulty": "beginner"
+  },
+  {
+    "subject": "agriculture",
+    "topicId": "agriculture-sustainable-farming",
+    "title": "Sustainable Farming",
+    "description": "Study eco-friendly agricultural practices",
+    "order": 10,
+    "difficulty": "beginner"
+  }
+]
