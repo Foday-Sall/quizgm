@@ -45,7 +45,7 @@ public class AdminController {
                         + "(select count(a) from Attempt a where a.userId = u.id), u.lastSignIn, u.createdAt "
                         + "from User u left join PlayerProgress p on p.userId = u.id order by " + order + ", u.id desc", Object[].class)
                 .setFirstResult((Math.max(1, page) - 1) * PAGE).setMaxResults(PAGE)
-                .getResultStream()
+                .getResultList().stream()
                 .map(r -> new PlayerRow((Long) r[0], (String) r[1], (String) r[2], (String) r[3],
                         Boolean.TRUE.equals(r[4]) ? "Active" : "Pending verification", (Integer) r[5], (Integer) r[6], (Integer) r[7],
                         (Long) r[8], iso((OffsetDateTime) r[9]), iso((OffsetDateTime) r[10])))
@@ -56,7 +56,7 @@ public class AdminController {
     public List<AttemptRow> attempts(@PathVariable long id) {
         return em.createQuery("select a.createdAt, a.subject, a.title, a.mode, a.score, a.totalQuestions from Attempt a "
                         + "where a.userId = :id order by a.createdAt desc, a.id desc", Object[].class)
-                .setParameter("id", id).setMaxResults(30).getResultStream()
+                .setParameter("id", id).setMaxResults(30).getResultList().stream()
                 .map(a -> new AttemptRow(iso((OffsetDateTime) a[0]), (String) a[1], (String) a[2], (String) a[3], (int) a[4], (int) a[5]))
                 .toList();
     }
