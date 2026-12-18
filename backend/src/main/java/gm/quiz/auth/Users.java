@@ -1,92 +1,68 @@
 package gm.quiz.auth;
 
-import java.time.OffsetDateTime;
 import java.util.Optional;
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
-@Repository
-public class Users {
-
-    public record User(long id, String email, String passwordHash, String name, String role, boolean emailVerified,
-            String googleSub, String avatarFile, Long avatarVersion, OffsetDateTime lockedUntil) {
-
-        public boolean isAdmin() {
-            return "ADMIN".equals(role);
-        }
-
-        public boolean isLocked() {
-            return lockedUntil != null && lockedUntil.isAfter(OffsetDateTime.now());
-        }
-
-        public Player player() {
-            return new Player(id, email, role);
-        }
-
-        public Profile profile() {
-            return new Profile(name, email, avatarFile == null ? null : "/api/profile/avatar?v=" + avatarVersion);
-        }
-    }
+@Transactional
+public interface Users extends JpaRepository<User, Long> {
 
     /** The profile shape the app expects. */
-    public record Profile(String name, String email, String avatarUrl) {}
+    record Profile(String name, String email, String avatarUrl) {}
 
-    private static final String COLUMNS =
-            "id, email, password_hash, name, role, email_verified, google_sub, avatar_file, avatar_version, locked_until";
+    Optional<User> findByEmail(String email);
 
-    private final JdbcClient db;
-
-    Users(JdbcClient db) {
-        this.db = db;
+    default Optional<User> byEmail(String email) {
+        return findByEmail(email);
     }
 
-    public Optional<User> byEmail(String email) {
-        return db.sql("SELECT " + COLUMNS + " FROM users WHERE email = ?").param(email).query(User.class).optional();
+    default Optional<User> byId(long id) {
+        return findById(id);
     }
 
-    public Optional<User> byId(long id) {
-        return db.sql("SELECT " + COLUMNS + " FROM users WHERE id = ?").param(id).query(User.class).optional();
+    default long create(String email, String passwordHash, String name, String role, boolean verified, String method) {
+        return save(new User(email, passwordHash, name, role, verified, method)).id();
     }
 
-    public long create(String email, String passwordHash, String name, String role, boolean verified, String method) {
-        return db.sql("INSERT INTO users (email, password_hash, name, role, email_verified, auth_method) VALUES (?, ?, ?, ?, ?, ?) RETURNING id")
-                .params(email, passwordHash, name, role, verified, method)
-                .query(Long.class).single();
-    }
+    @Modifying
+    @Query("update User u set u.emailVerified = true where u.id = :id")
+    void markVerified(long id);
 
-    public void markVerified(long id) {
-        db.sql("UPDATE users SET email_verified = TRUE WHERE id = ?").param(id).update();
-    }
+    @Modifying
+    @Query("update User u set u.passwordHash = :hash where u.id = :id")
+    void setPassword(long id, String hash);
 
-    public void setPassword(long id, String passwordHash) {
-        db.sql("UPDATE users SET password_hash = ? WHERE id = ?").params(passwordHash, id).update();
-    }
+    @Modifying
+    @Query("update User u set u.emailVerified = true, u.googleSub = :sub, u.authMethod = 'google' where u.id = :id")
+    void linkGoogle(long id, String sub);
 
-    public void linkGoogle(long id, String sub) {
-        db.sql("UPDATE users SET email_verified = TRUE, google_sub = ?, auth_method = 'google' WHERE id = ?").params(sub, id).update();
-    }
+    @Modifying
+    @Query("update User u set u.avatarFile = :file, u.avatarVersion = :version where u.id = :id")
+    void setAvatar(long id, String file, Long version);
 
-    public void setAvatar(long id, String file, Long version) {
-        db.sql("UPDATE users SET avatar_file = ?, avatar_version = ? WHERE id = ?").params(file, version, id).update();
-    }
+    @Modifying
+    @Query("update User u set u.role = :role where u.id = :id")
+    int setRole(long id, String role);
 
-    public void signedIn(long id) {
-        db.sql("UPDATE users SET last_sign_in = now() WHERE id = ?").param(id).update();
-    }
+    @Modifying
+    @Query(value = "UPDATE users SET last_sign_in = now() WHERE id = :id", nativeQuery = true)
+    void signedIn(long id);
 
     /** Five free failures a day, then a lock that doubles from 30 seconds up to an hour. */
-    public void recordFailure(long id) {
-        db.sql("""
-                UPDATE users SET failed_logins = f.n, failed_at = now(),
-                    locked_until = CASE WHEN f.n < 5 THEN NULL
-                        ELSE now() + make_interval(secs => LEAST(3600, 30 * power(2, LEAST(7, f.n - 5)))) END
-                FROM (SELECT id, CASE WHEN failed_at IS NULL OR failed_at < now() - interval '1 day'
-                        THEN 1 ELSE failed_logins + 1 END AS n FROM users WHERE id = ?) f
-                WHERE users.id = f.id
-                """).param(id).update();
-    }
+    @Modifying
+    @Query(value = """
+            UPDATE users SET failed_logins = f.n, failed_at = now(),
+                locked_until = CASE WHEN f.n < 5 THEN NULL
+                    ELSE now() + make_interval(secs => LEAST(3600, 30 * power(2, LEAST(7, f.n - 5)))) END
+            FROM (SELECT id, CASE WHEN failed_at IS NULL OR failed_at < now() - interval '1 day'
+                    THEN 1 ELSE failed_logins + 1 END AS n FROM users WHERE id = :id) f
+            WHERE users.id = f.id
+            """, nativeQuery = true)
+    void recordFailure(long id);
 
-    public void clearFailures(long id) {
-        db.sql("UPDATE users SET failed_logins = 0, failed_at = NULL, locked_until = NULL WHERE id = ?").param(id).update();
-    }
+    @Modifying
+    @Query(value = "UPDATE users SET failed_logins = 0, failed_at = NULL, locked_until = NULL WHERE id = :id", nativeQuery = true)
+    void clearFailures(long id);
 }

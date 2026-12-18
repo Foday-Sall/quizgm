@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestClient;
@@ -14,6 +15,8 @@ import org.springframework.web.client.RestClient;
 @ConfigurationPropertiesScan
 @EnableCaching
 @EnableScheduling
+// Each entity keeps its repository as a nested Repo interface.
+@EnableJpaRepositories(considerNestedRepositories = true)
 public class QuizGmApplication {
 
     public static void main(String[] args) {

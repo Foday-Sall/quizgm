@@ -6,44 +6,41 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 
 /** Subject and paper lists change only when content is imported, so they are cached until the next import. */
 @Service
 public class ContentService {
 
-    public record Quiz(String id, String title, String difficulty, int questionCount) {}
+    public record QuizCard(String id, String title, String difficulty, int questionCount) {}
 
-    public record Subject(String slug, List<Quiz> quizzes) {}
+    public record Subject(String slug, List<QuizCard> quizzes) {}
 
-    public record Paper(long id, int year, String title, int questions) {}
+    public record PaperCard(long id, int year, String title, int questions) {}
 
-    private final JdbcClient db;
+    private final Quiz.Repo quizzes;
+    private final Paper.Repo papers;
 
-    ContentService(JdbcClient db) {
-        this.db = db;
+    ContentService(Quiz.Repo quizzes, Paper.Repo papers) {
+        this.quizzes = quizzes;
+        this.papers = papers;
     }
 
     @Cacheable("subjects")
     public List<Subject> subjects() {
-        var bySubject = new LinkedHashMap<String, List<Quiz>>();
-        db.sql("SELECT subject, topic_id, title, difficulty, question_count FROM quizzes ORDER BY subject, sort_order")
-                .query(rs -> {
-                    bySubject.computeIfAbsent(rs.getString(1), k -> new ArrayList<>())
-                            .add(new Quiz(rs.getString(2), rs.getString(3), rs.getString(4), rs.getInt(5)));
-                });
+        var bySubject = new LinkedHashMap<String, List<QuizCard>>();
+        for (Quiz z : quizzes.findAllByOrderBySubjectAscSortOrderAsc()) {
+            bySubject.computeIfAbsent(z.subject, k -> new ArrayList<>()).add(new QuizCard(z.topicId, z.title, z.difficulty, z.questionCount));
+        }
         return bySubject.entrySet().stream().map(e -> new Subject(e.getKey(), e.getValue())).toList();
     }
 
     @Cacheable("papers")
-    public Map<String, List<Paper>> papersBySubject() {
-        var bySubject = new LinkedHashMap<String, List<Paper>>();
-        db.sql("SELECT id, subject, year, title, question_count FROM papers ORDER BY year DESC, id")
-                .query(rs -> {
-                    bySubject.computeIfAbsent(rs.getString(2), k -> new ArrayList<>())
-                            .add(new Paper(rs.getLong(1), rs.getInt(3), rs.getString(4), rs.getInt(5)));
-                });
+    public Map<String, List<PaperCard>> papersBySubject() {
+        var bySubject = new LinkedHashMap<String, List<PaperCard>>();
+        for (Paper p : papers.findAllByOrderByYearDescIdAsc()) {
+            bySubject.computeIfAbsent(p.subject, k -> new ArrayList<>()).add(new PaperCard(p.id, p.year, p.title, p.questionCount));
+        }
         return bySubject;
     }
 

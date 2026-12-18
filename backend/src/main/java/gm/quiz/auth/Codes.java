@@ -9,7 +9,6 @@ import java.time.OffsetDateTime;
 import java.util.HexFormat;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,17 +16,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class Codes {
 
-    private record SendState(OffsetDateTime sentAt, OffsetDateTime windowStarted, int sendCount) {}
-
-    private record CheckState(String hash, OffsetDateTime expiresAt) {}
-
-    private final JdbcClient db;
+    private final AuthCode.Repo codes;
     private final Mailer mailer;
     private final SecureRandom random = new SecureRandom();
     private final byte[] secret;
 
-    Codes(JdbcClient db, Mailer mailer, QuizGmProperties props) {
-        this.db = db;
+    Codes(AuthCode.Repo codes, Mailer mailer, QuizGmProperties props) {
+        this.codes = codes;
         this.mailer = mailer;
         // Without a configured secret, codes stop working after a restart; set QUIZGM_CODE_SECRET in production.
         this.secret = QuizGmProperties.present(props.codeSecret())
@@ -37,36 +32,37 @@ public class Codes {
     /** `template` holds %s for the code. The row lock serialises concurrent sends for one user. */
     @Transactional
     public void send(long userId, String email, String purpose, String subject, String template) {
-        db.sql("INSERT INTO auth_codes (user_id, purpose) VALUES (?, ?) ON CONFLICT DO NOTHING").params(userId, purpose).update();
-        var state = db.sql("SELECT sent_at, window_started, send_count FROM auth_codes WHERE user_id = ? AND purpose = ? FOR UPDATE")
-                .params(userId, purpose).query(SendState.class).single();
+        codes.ensure(userId, purpose);
+        AuthCode state = codes.lock(new AuthCode.Key(userId, purpose));
         var now = OffsetDateTime.now();
-        if (state.sentAt() != null && state.sentAt().isAfter(now.minusMinutes(1))) return;
-        var window = state.windowStarted();
-        int count = state.sendCount();
-        if (window == null || window.isBefore(now.minusHours(1))) {
-            window = now;
-            count = 0;
+        if (state.sentAt != null && state.sentAt.isAfter(now.minusMinutes(1))) return;
+        if (state.windowStarted == null || state.windowStarted.isBefore(now.minusHours(1))) {
+            state.windowStarted = now;
+            state.sendCount = 0;
         }
-        if (count >= 5) return;
+        if (state.sendCount >= 5) return;
+        state.sendCount++;
         String code = "%06d".formatted(random.nextInt(1_000_000));
         boolean sent = mailer.send(email, subject, template.formatted(code));
-        db.sql("UPDATE auth_codes SET hash = ?, expires_at = ?, attempts = 0, sent_at = ?, window_started = ?, send_count = ? WHERE user_id = ? AND purpose = ?")
-                .params(sent ? hash(code) : null, now.plusMinutes(15), sent ? now : state.sentAt(), window, count + 1, userId, purpose)
-                .update();
+        state.hash = sent ? hash(code) : null;
+        state.expiresAt = now.plusMinutes(15);
+        state.attempts = 0;
+        if (sent) state.sentAt = now;
     }
 
     /** Spends one of five attempts atomically, then compares in constant time. */
+    @Transactional
     public boolean check(long userId, String purpose, String code) {
-        return db.sql("UPDATE auth_codes SET attempts = attempts + 1 WHERE user_id = ? AND purpose = ? AND attempts < 5 RETURNING hash, expires_at")
-                .params(userId, purpose).query(CheckState.class).optional()
-                .filter(s -> s.hash() != null && !OffsetDateTime.now().isAfter(s.expiresAt()))
-                .filter(s -> MessageDigest.isEqual(s.hash().getBytes(StandardCharsets.UTF_8), hash(code).getBytes(StandardCharsets.UTF_8)))
+        var key = new AuthCode.Key(userId, purpose);
+        if (codes.spendAttempt(key) != 1) return false;
+        return codes.findById(key)
+                .filter(s -> s.hash != null && !OffsetDateTime.now().isAfter(s.expiresAt))
+                .filter(s -> MessageDigest.isEqual(s.hash.getBytes(StandardCharsets.UTF_8), hash(code).getBytes(StandardCharsets.UTF_8)))
                 .isPresent();
     }
 
     public void clear(long userId, String purpose) {
-        db.sql("DELETE FROM auth_codes WHERE user_id = ? AND purpose = ?").params(userId, purpose).update();
+        codes.deleteById(new AuthCode.Key(userId, purpose));
     }
 
     private String hash(String code) {

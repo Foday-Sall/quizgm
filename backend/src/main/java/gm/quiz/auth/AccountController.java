@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
-import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -61,7 +61,7 @@ public class AccountController {
         }
         try {
             sendOtp(users.create(email, encoder.encode(form.password()), name, "FREE", false, "email"), email);
-        } catch (DuplicateKeyException e) {
+        } catch (DataIntegrityViolationException e) {
             // Two sign-ups raced for the same email; the first one wins.
         }
         return NEUTRAL;
@@ -129,7 +129,7 @@ public class AccountController {
         return Map.of("message", "Your password has been changed. You can sign in now.");
     }
 
-    private Optional<Users.User> find(String email) {
+    private Optional<User> find(String email) {
         return email == null ? Optional.empty() : users.byEmail(email);
     }
 

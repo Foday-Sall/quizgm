@@ -104,7 +104,7 @@ public class GoogleAuthController {
     }
 
     /** Finds or creates the account. A never-verified password account is reset, so a squatter's password stops working. */
-    private Users.User link(String email, String sub, String name) {
+    private User link(String email, String sub, String name) {
         var existing = users.byEmail(email);
         long id;
         if (existing.isPresent()) {

@@ -3,6 +3,7 @@ package gm.quiz.web;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import gm.quiz.auth.Player;
+import gm.quiz.auth.User;
 import gm.quiz.auth.Users;
 import gm.quiz.config.QuizGmProperties;
 import jakarta.servlet.http.HttpServletRequest;
@@ -67,7 +68,7 @@ public class AppShellController {
         "/auth/callback/**", "/logout/**", "/learn/**"})
     public ResponseEntity<String> page(HttpServletRequest request, @AuthenticationPrincipal Player player)
             throws JsonProcessingException {
-        var user = player == null ? null : users.byId(player.id()).map(Users.User::profile).orElse(null);
+        var user = player == null ? null : users.byId(player.id()).map(User::profile).orElse(null);
         var boot = new LinkedHashMap<String, Object>();
         boot.put("restUrl", "/api");
         boot.put("nonce", ((CsrfToken) request.getAttribute(CsrfToken.class.getName())).getToken());

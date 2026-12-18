@@ -8,6 +8,15 @@ spring:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/quizgm}
     username: ${DATABASE_USER:quizgm}
     password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none # Flyway owns the schema
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+        order_inserts: true
   session:
     jdbc:
       initialize-schema: never

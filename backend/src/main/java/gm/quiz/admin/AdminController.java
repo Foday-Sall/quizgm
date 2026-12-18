@@ -1,12 +1,13 @@
 package gm.quiz.admin;
 
+import gm.quiz.auth.Users;
 import gm.quiz.web.ApiException;
+import jakarta.persistence.EntityManager;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,36 +28,37 @@ public class AdminController {
 
     private static final int PAGE = 50;
     private static final Map<String, String> SORTS = Map.of(
-            "last_sign_in", "u.last_sign_in DESC NULLS LAST", "joined", "u.created_at DESC", "xp", "p.xp DESC NULLS LAST");
+            "last_sign_in", "u.lastSignIn desc nulls last", "joined", "u.createdAt desc", "xp", "p.xp desc nulls last");
 
-    private final JdbcClient db;
+    private final EntityManager em;
+    private final Users users;
 
-    AdminController(JdbcClient db) {
-        this.db = db;
+    AdminController(EntityManager em, Users users) {
+        this.em = em;
+        this.users = users;
     }
 
     @GetMapping("/users")
     public List<PlayerRow> users(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "joined") String sort) {
         String order = SORTS.getOrDefault(sort, SORTS.get("joined"));
-        return db.sql("SELECT u.id, u.name, u.email, u.role, u.email_verified, p.xp, p.streak, p.hearts, "
-                        + "(SELECT COUNT(*) FROM attempts a WHERE a.user_id = u.id), u.last_sign_in, u.created_at "
-                        + "FROM users u LEFT JOIN progress p ON p.user_id = u.id ORDER BY " + order + ", u.id DESC LIMIT ? OFFSET ?")
-                .params(PAGE, (Math.max(1, page) - 1) * PAGE)
-                .query((rs, n) -> new PlayerRow(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getString(4),
-                        rs.getBoolean(5) ? "Active" : "Pending verification",
-                        rs.getObject(6, Integer.class), rs.getObject(7, Integer.class), rs.getObject(8, Integer.class), rs.getLong(9),
-                        iso(rs.getObject(10, OffsetDateTime.class)), iso(rs.getObject(11, OffsetDateTime.class))))
-                .list();
+        return em.createQuery("select u.id, u.name, u.email, u.role, u.emailVerified, p.xp, p.streak, p.hearts, "
+                        + "(select count(a) from Attempt a where a.userId = u.id), u.lastSignIn, u.createdAt "
+                        + "from User u left join PlayerProgress p on p.userId = u.id order by " + order + ", u.id desc", Object[].class)
+                .setFirstResult((Math.max(1, page) - 1) * PAGE).setMaxResults(PAGE)
+                .getResultStream()
+                .map(r -> new PlayerRow((Long) r[0], (String) r[1], (String) r[2], (String) r[3],
+                        Boolean.TRUE.equals(r[4]) ? "Active" : "Pending verification", (Integer) r[5], (Integer) r[6], (Integer) r[7],
+                        (Long) r[8], iso((OffsetDateTime) r[9]), iso((OffsetDateTime) r[10])))
+                .toList();
     }
 
     @GetMapping("/users/{id}/attempts")
     public List<AttemptRow> attempts(@PathVariable long id) {
-        return db.sql("SELECT created_at, subject, title, mode, score, total_questions FROM attempts WHERE user_id = ? "
-                        + "ORDER BY created_at DESC, id DESC LIMIT 30")
-                .param(id)
-                .query((rs, n) -> new AttemptRow(iso(rs.getObject(1, OffsetDateTime.class)), rs.getString(2), rs.getString(3),
-                        rs.getString(4), rs.getInt(5), rs.getInt(6)))
-                .list();
+        return em.createQuery("select a.createdAt, a.subject, a.title, a.mode, a.score, a.totalQuestions from Attempt a "
+                        + "where a.userId = :id order by a.createdAt desc, a.id desc", Object[].class)
+                .setParameter("id", id).setMaxResults(30).getResultStream()
+                .map(a -> new AttemptRow(iso((OffsetDateTime) a[0]), (String) a[1], (String) a[2], (String) a[3], (int) a[4], (int) a[5]))
+                .toList();
     }
 
     /** Moves a player between the Free and Pro plans (or makes them staff). Takes effect at their next sign-in. */
@@ -64,9 +66,7 @@ public class AdminController {
     public Map<String, Object> role(@PathVariable long id, @RequestBody Map<String, String> body) {
         String role = body.get("role");
         if (!Set.of("FREE", "PRO", "ADMIN").contains(role)) throw ApiException.bad("quizgm_invalid_role", "Choose FREE, PRO or ADMIN.");
-        if (db.sql("UPDATE users SET role = ? WHERE id = ?").params(role, id).update() == 0) {
-            throw new ApiException(404, "quizgm_no_user", "That user could not be found.");
-        }
+        if (users.setRole(id, role) == 0) throw new ApiException(404, "quizgm_no_user", "That user could not be found.");
         return Map.of("id", id, "role", role);
     }
 

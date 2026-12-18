@@ -47,7 +47,7 @@ public class ProfileController {
 
     @GetMapping("/profile/avatar")
     public ResponseEntity<Resource> show(@AuthenticationPrincipal Player player) {
-        Path file = users.byId(player.id()).map(Users.User::avatarFile).map(this::pathOf)
+        Path file = users.byId(player.id()).map(User::avatarFile).map(this::pathOf)
                 .filter(Files::isRegularFile)
                 .orElseThrow(() -> new ApiException(404, "quizgm_no_avatar", "No profile photo."));
         return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG)
@@ -67,7 +67,7 @@ public class ProfileController {
         String name = "avatar-" + player.id() + "-" + HexFormat.of().formatHex(id) + ".jpg";
         Files.createDirectories(folder);
         ImageIO.write(square, "jpg", folder.resolve(name).toFile());
-        String previous = users.byId(player.id()).map(Users.User::avatarFile).orElse(null);
+        String previous = users.byId(player.id()).map(User::avatarFile).orElse(null);
         users.setAvatar(player.id(), name, Instant.now().getEpochSecond());
         remove(previous);
         return profile(player);
@@ -75,7 +75,7 @@ public class ProfileController {
 
     @DeleteMapping("/profile/avatar")
     public Map<String, Object> delete(@AuthenticationPrincipal Player player) {
-        remove(users.byId(player.id()).map(Users.User::avatarFile).orElse(null));
+        remove(users.byId(player.id()).map(User::avatarFile).orElse(null));
         users.setAvatar(player.id(), null, null);
         return profile(player);
     }

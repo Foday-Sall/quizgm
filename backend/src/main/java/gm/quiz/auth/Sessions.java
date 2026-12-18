@@ -5,7 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
-import org.springframework.jdbc.core.simple.JdbcClient;
+import jakarta.persistence.EntityManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,6 +14,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Starts and ends cookie sessions; every sign-in path (password, email code, Google) goes through here. */
 @Service
@@ -22,16 +23,16 @@ public class Sessions {
     private final SecurityContextRepository contexts = new HttpSessionSecurityContextRepository();
     private final CsrfTokenRepository csrf;
     private final Users users;
-    private final JdbcClient db;
+    private final EntityManager em;
 
-    Sessions(CsrfTokenRepository csrf, Users users, JdbcClient db) {
+    Sessions(CsrfTokenRepository csrf, Users users, EntityManager em) {
         this.csrf = csrf;
         this.users = users;
-        this.db = db;
+        this.em = em;
     }
 
     /** New session id (no fixation), the player in the session, and a fresh nonce for it. */
-    public Map<String, Object> signIn(Users.User user, HttpServletRequest request, HttpServletResponse response) {
+    public Map<String, Object> signIn(User user, HttpServletRequest request, HttpServletResponse response) {
         request.getSession(true);
         request.changeSessionId();
         var auth = UsernamePasswordAuthenticationToken.authenticated(
@@ -60,7 +61,9 @@ public class Sessions {
     }
 
     /** Signs the user out everywhere, e.g. after a password change. */
+    @Transactional
     public void endAll(long userId) {
-        db.sql("DELETE FROM spring_session WHERE principal_name = ?").param(Long.toString(userId)).update();
+        // Spring Session owns this table, so it has no entity.
+        em.createNativeQuery("DELETE FROM spring_session WHERE principal_name = ?1").setParameter(1, Long.toString(userId)).executeUpdate();
     }
 }

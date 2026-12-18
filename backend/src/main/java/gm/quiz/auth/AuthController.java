@@ -47,10 +47,10 @@ public class AuthController {
             throw ApiException.bad("quizgm_invalid_input", "Enter your email address and password.");
         }
         var user = users.byEmail(email);
-        if (!limits.perVisitor(request, "login", email, 8, Duration.ofMinutes(1)) || user.map(Users.User::isLocked).orElse(false)) {
+        if (!limits.perVisitor(request, "login", email, 8, Duration.ofMinutes(1)) || user.map(User::isLocked).orElse(false)) {
             throw ApiException.throttled("Too many attempts. Please wait before trying again.");
         }
-        boolean matches = encoder.matches(form.password(), user.map(Users.User::passwordHash).orElse(decoyHash));
+        boolean matches = encoder.matches(form.password(), user.map(User::passwordHash).orElse(decoyHash));
         // Unverified sign-ups get the same answer as a wrong password.
         if (user.isEmpty() || !matches || !user.get().emailVerified()) {
             user.ifPresent(u -> users.recordFailure(u.id()));
