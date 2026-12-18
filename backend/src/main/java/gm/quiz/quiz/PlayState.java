@@ -63,7 +63,9 @@ public class PlayState {
                 .param("u", userId).param("k", kind).param("ids", ids)
                 .query(rs -> {
                     int choice = rs.getInt(2);
-                    choices.put(rs.getLong(1), rs.wasNull() ? null : choice);
+                    // wasNull() reports on the last column read, so check it before reading another.
+                    Integer locked = rs.wasNull() ? null : choice;
+                    choices.put(rs.getLong(1), locked);
                 });
         return choices;
     }

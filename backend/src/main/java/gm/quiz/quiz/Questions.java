@@ -52,7 +52,9 @@ public class Questions {
                         .param("subject", scope.subject()).param("topic", scope.topicId());
         sql.param("ids", ids).query(rs -> {
             int answer = rs.getInt(3);
-            rows.put(rs.getLong(1), new Row(rs.getLong(1), options(rs.getString(2)), rs.wasNull() ? null : answer, rs.getString(4)));
+            // wasNull() reports on the last column read, so check it before reading another.
+            Integer key = rs.wasNull() ? null : answer;
+            rows.put(rs.getLong(1), new Row(rs.getLong(1), options(rs.getString(2)), key, rs.getString(4)));
         });
         return rows;
     }

@@ -52,6 +52,9 @@ class ApiFlowTest {
     @Test
     void signedOutRequestsAreRefused() throws Exception {
         call(get("/api/me"), 401);
+        // A fresh browser with no session cookie and no nonce.
+        session = null;
+        nonce = null;
         call(post("/api/login", Map.of("email", "a@b.co", "password", WRONG_PASS)), 403);
     }
 
