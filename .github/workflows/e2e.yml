@@ -94,20 +94,24 @@ jobs:
         if: always()
         run: grep -nE " (ERROR|WARN) " backend.log | grep -v "Resend is not set up" | tail -n 40 || echo "none"
 
-      - name: Upload screenshots, videos, traces and logs
+      - name: Upload the device videos
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-results
+          name: device-videos
+          path: e2e/target/mp4
+          retention-days: 14
+
+      - name: Upload logs and screenshots only if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-on-failure
           path: |
             e2e/target/screenshots
-            e2e/target/videos
-            e2e/target/mp4
             e2e/target/sheets
             e2e/target/layout-report.txt
-            e2e/target/traces
             e2e/target/surefire-reports
             e2e/target/browser-console.log
             backend.log
-            frontend.log
-          retention-days: 14
+          retention-days: 7
