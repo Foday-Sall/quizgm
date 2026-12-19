@@ -102,7 +102,7 @@ class DevicesTest {
                 .setIsMobile(device.phone())
                 .setHasTouch(device.phone())
                 .setRecordVideoDir(OUT.resolve("videos-raw"))
-                .setRecordVideoSize(Math.min(device.width(), 1280), Math.min(device.height(), 1280) * Math.min(device.width(), 1280) / device.width());
+                .setRecordVideoSize(device.width(), device.height());
         var errors = new ArrayList<String>();
         BrowserContext context = browser.newContext(options);
         context.setDefaultTimeout(8_000);
@@ -111,9 +111,11 @@ class DevicesTest {
         page.onResponse(r -> {
             if (r.status() >= 500) errors.add(r.status() + " from " + r.url());
         });
+        context.addInitScript(POINTER);
         int[] step = {0};
         Tour tour = (name) -> {
-            page.waitForTimeout(500);
+            page.evaluate(BANNER, String.format("%d. %s", step[0] + 1, name.replace('-', ' ')));
+            page.waitForTimeout(1500);
             page.screenshot(new Page.ScreenshotOptions()
                     .setPath(OUT.resolve("screenshots/devices/" + device.name() + "/" + String.format("%02d-%s.png", ++step[0], name))));
             for (Object found : (List<?>) page.evaluate(EDGE_CHECK)) layoutProblems.add(device.name() + " / " + name + ": " + found);
@@ -122,10 +124,20 @@ class DevicesTest {
         // Signed out
         page.navigate(BrowserTest.APP + "/login");
         tour.look("login");
+        typeSlowly(page, "#email", "demo.student@example.com");
+        typeSlowly(page, "#password", "not-a-real-password");
+        tap(page, page.locator("button[type=submit]"));
+        page.waitForTimeout(2000);
+        tour.look("login-wrong-password-message");
         page.navigate(BrowserTest.APP + "/signup");
         tour.look("signup");
+        var fields = page.locator("input:visible:not([type=password]):not([type=checkbox]):not([type=hidden])");
+        for (int i = 0; i < Math.min(fields.count(), 4); i++) typeSlowly(page, fields.nth(i), i == 0 ? "Demo Student" : "demo.student@example.com");
+        tour.look("signup-filled-in");
         page.navigate(BrowserTest.APP + "/forgot-password");
         tour.look("forgot-password");
+        typeSlowly(page, "input:visible", "demo.student@example.com");
+        tour.look("forgot-password-filled-in");
         page.navigate(BrowserTest.APP + "/about");
         tour.look("about");
         page.navigate(BrowserTest.APP + "/privacy");
@@ -147,7 +159,7 @@ class DevicesTest {
                 tap(page.locator("[aria-labelledby='streak-title'] button"));
                 Locator option = page.locator("button[aria-label^='Answer ']").first();
                 if (!tap(option)) break;
-                page.waitForTimeout(900);
+                page.waitForTimeout(1600);
                 if (i == 0) tour.look("quiz-answered");
             }
             tour.look("quiz-later-question");
@@ -163,7 +175,7 @@ class DevicesTest {
         page.waitForTimeout(1500);
         tour.look("paper-question");
         if (tap(page.locator("button[aria-label^='Answer ']").first())) {
-            page.waitForTimeout(900);
+            page.waitForTimeout(1600);
             tour.look("paper-answered");
         }
 
@@ -184,11 +196,39 @@ class DevicesTest {
         void look(String name);
     }
 
+    private static void typeSlowly(Page page, String selector, String text) {
+        typeSlowly(page, page.locator(selector).first(), text);
+    }
+
+    private static void typeSlowly(Page page, Locator field, String text) {
+        try {
+            tap(page, field);
+            field.pressSequentially(text, new Locator.PressSequentiallyOptions().setDelay(70));
+            page.waitForTimeout(400);
+        } catch (RuntimeException notThere) {
+            // a screen without that field is still shown in the video
+        }
+    }
+
+    /** Moves a visible red dot to the element, so the video shows where it taps, then taps. */
+    private static void tap(Page page, Locator element) {
+        try {
+            element.scrollIntoViewIfNeeded(new Locator.ScrollIntoViewIfNeededOptions().setTimeout(4_000));
+            var box = element.boundingBox();
+            page.mouse().move(box.x + box.width / 2, box.y + box.height / 2, new com.microsoft.playwright.Mouse.MoveOptions().setSteps(18));
+            page.waitForTimeout(450);
+            element.click(new Locator.ClickOptions().setTimeout(4_000));
+            page.waitForTimeout(600);
+        } catch (RuntimeException notThere) {
+            // handled by the caller's own check
+        }
+    }
+
     /** Taps if the element shows up quickly; returns false instead of failing so the tour reaches every screen it can. */
     private static boolean tap(Locator element) {
         try {
             element.waitFor(new Locator.WaitForOptions().setTimeout(4_000));
-            element.click(new Locator.ClickOptions().setTimeout(4_000));
+            tap(element.page(), element);
             return true;
         } catch (RuntimeException notThere) {
             return false;
@@ -214,4 +254,26 @@ class DevicesTest {
               }
               return out;
             }""";
+
+    private static final String BANNER = """
+            (text) => {
+              let bar = document.getElementById('e2e-step');
+              if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'e2e-step';
+                bar.style.cssText = 'position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:2147483647;background:#000c;color:#fff;font:600 12px sans-serif;padding:4px 10px;border-radius:10px;pointer-events:none;max-width:90vw;text-align:center';
+                document.body.appendChild(bar);
+              }
+              bar.textContent = text;
+            }""";
+
+    private static final String POINTER = """
+            addEventListener('DOMContentLoaded', () => {
+              const dot = document.createElement('div');
+              dot.style.cssText = 'position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#f004;border:2px solid #f00;z-index:2147483647;pointer-events:none;transition:transform .12s';
+              document.documentElement.appendChild(dot);
+              addEventListener('mousemove', e => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px'; }, true);
+              addEventListener('mousedown', () => dot.style.transform = 'scale(1.8)', true);
+              addEventListener('mouseup', () => dot.style.transform = 'scale(1)', true);
+            });""";
 }
