@@ -66,3 +66,19 @@ Staff endpoints (role `ADMIN`): `GET /api/admin/users?sort=last_sign_in|joined|x
 ## Tests
 
 `cd backend && mvn verify` runs the API flow test (needs Docker for Testcontainers). CI runs it on every push, plus the frontend build.
+
+## Past papers (locked)
+
+The 165 WASSCE objective papers (2000 to 2025, 9,280 questions, 7 subjects) are stored as UTF-8 SQL in
+`backend/src/main/resources/seed/wassce/<subject>/<year>.sql` (large papers are split into `<year>-1.sql`, `<year>-2.sql`).
+They are the original upload, converted once by `tools/wassce_to_sql.py`, and are locked three ways:
+
+- `MANIFEST.sha256` lists the SHA-256 of every file, and `PaperLock.MANIFEST_SHA256` pins the manifest itself.
+  On start-up the backend recomputes them and refuses to run if any file was changed, added or removed.
+- CI job `papers-locked` re-checks the hashes and diffs the folder against the git tag `wassce-original-v1`.
+- `.gitattributes` stops git from rewriting line endings (a rewrite would change the hashes).
+
+On a new server the papers import on first start; on an old one, papers outside the locked set are removed.
+A few papers have no answer key in the source (English 2021, and English 2004 questions 31 to 70 and 84a/84b);
+those questions are stored without an answer and the app marks them as unanswered.
+

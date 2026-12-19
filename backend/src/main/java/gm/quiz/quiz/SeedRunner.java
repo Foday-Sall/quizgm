@@ -8,18 +8,15 @@ import gm.quiz.config.QuizGmProperties;
 import jakarta.persistence.EntityManager;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HexFormat;
 import java.util.List;
+import java.util.stream.Collectors;
+import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -34,11 +31,6 @@ public class SeedRunner implements ApplicationRunner {
 
     record QuestionSeed(String topicId, int position, String question, List<Object> options, Integer answer, String explanation) {}
 
-    record PaperQuestionSeed(int position, Integer number, String section, String instruction, String question, List<Object> options,
-            Integer answer, String explanation, Integer passageId, String passageSection, String passageText, String image) {}
-
-    record PaperSeed(String sourceKey, String subject, int year, String title, int questionCount, List<PaperQuestionSeed> questions) {}
-
     private static final Logger log = LoggerFactory.getLogger(SeedRunner.class);
     private static final PathMatchingResourcePatternResolver RESOURCES = new PathMatchingResourcePatternResolver();
 
@@ -47,8 +39,6 @@ public class SeedRunner implements ApplicationRunner {
     private final ObjectMapper json;
     private final Quiz.Repo quizzes;
     private final Question.Repo questions;
-    private final Paper.Repo papers;
-    private final PaperQuestion.Repo paperQuestions;
     private final SeedFile.Repo seedFiles;
     private final Users users;
     private final ContentService content;
@@ -90,48 +80,27 @@ public class SeedRunner implements ApplicationRunner {
         log.info("Seeded {} quizzes and {} questions", saved.size(), rows.size());
     }
 
+    /** Runs each locked WASSCE script not imported yet, then removes papers that are not part of the locked set. */
     private void importPapers() throws IOException {
-        Resource[] files = RESOURCES.getResources("classpath*:seed/papers/*/*.json");
-        Arrays.sort(files, Comparator.comparing(SeedRunner::nameOf));
+        var scripts = PaperLock.load();
         int imported = 0;
-        for (Resource file : files) {
-            String name = nameOf(file);
-            byte[] bytes = file.getContentAsByteArray();
-            String hash = sha256(bytes);
-            if (seedFiles.findById(name).map(f -> f.hash.equals(hash)).orElse(false)) continue;
-            var seed = json.readValue(bytes, PaperSeed.class);
-            Paper paper = papers.findBySourceKey(seed.sourceKey()).orElseGet(Paper::new);
-            paper.sourceKey = seed.sourceKey();
-            paper.subject = seed.subject();
-            paper.year = seed.year();
-            paper.title = seed.title();
-            paper.questionCount = seed.questionCount();
-            long paperId = papers.save(paper).id;
-            paperQuestions.deleteByPaper(paperId);
-            paperQuestions.saveAll(seed.questions().stream().map(q -> {
-                var row = new PaperQuestion();
-                row.paperId = paperId;
-                row.position = q.position();
-                row.number = q.number();
-                row.section = q.section();
-                row.instruction = q.instruction();
-                row.question = q.question();
-                row.options = q.options();
-                row.answer = q.answer();
-                row.explanation = q.explanation();
-                row.passageId = q.passageId();
-                row.passageSection = q.passageSection();
-                row.passageText = q.passageText();
-                row.image = q.image();
-                return row;
-            }).toList());
-            seedFiles.save(new SeedFile(name, hash));
-            // Keeps memory flat across 165 papers.
+        for (var script : scripts) {
+            if (seedFiles.findById(script.name()).map(f -> f.hash.equals(script.hash())).orElse(false)) continue;
+            em.unwrap(Session.class).doWork(connection -> {
+                try (var statement = connection.createStatement()) {
+                    for (String sql : PaperLock.statements(script.sql())) statement.execute(sql);
+                }
+            });
+            seedFiles.save(new SeedFile(script.name(), script.hash()));
+            // Keeps memory flat across 190 files.
             em.flush();
             em.clear();
             imported++;
         }
-        log.info("Past papers: {} bundled, {} imported now", files.length, imported);
+        var keys = scripts.stream().map(PaperLock.Script::sourceKey).collect(Collectors.toSet());
+        int removed = em.createNativeQuery("DELETE FROM papers WHERE source_key NOT IN (:keys)").setParameter("keys", keys).executeUpdate();
+        em.createNativeQuery("DELETE FROM seed_files WHERE name LIKE '%.json'").executeUpdate();
+        log.info("Past papers: {} locked files, {} imported now, {} older papers removed", scripts.size(), imported, removed);
     }
 
     /** Staff account from QUIZGM_ADMIN_EMAIL and its matching password variable; created once, never overwritten. */
@@ -143,23 +112,5 @@ public class SeedRunner implements ApplicationRunner {
 
     private static byte[] read(String path) throws IOException {
         return RESOURCES.getResource("classpath:" + path).getContentAsByteArray();
-    }
-
-    /** "maths/2019.json" from the resource's URL, the same whether it is in a folder or in the jar. */
-    private static String nameOf(Resource file) {
-        try {
-            String url = file.getURL().toString();
-            return url.substring(url.lastIndexOf("seed/papers/") + "seed/papers/".length());
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    private static String sha256(byte[] bytes) {
-        try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
     }
 }

@@ -32,3 +32,23 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - working-directory: frontend
         run: npm ci && npm run build
+
+  papers-locked:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every WASSCE paper matches its recorded hash
+        working-directory: backend/src/main/resources/seed/wassce
+        run: sha256sum --quiet -c MANIFEST.sha256
+      - name: The manifest matches the hash pinned in the code
+        run: |
+          pinned=$(grep -oP 'MANIFEST_SHA256 = "\K[0-9a-f]{64}' backend/src/main/java/gm/quiz/quiz/PaperLock.java)
+          actual=$(sha256sum backend/src/main/resources/seed/wassce/MANIFEST.sha256 | cut -d' ' -f1)
+          [ "$pinned" = "$actual" ] || { echo "::error::MANIFEST.sha256 does not match the hash pinned in PaperLock.java"; exit 1; }
+      - name: Nothing changed since the original tag
+        run: |
+          git rev-parse -q --verify refs/tags/wassce-original-v1 > /dev/null || { echo "No original tag yet"; exit 0; }
+          git diff --exit-code --stat wassce-original-v1 HEAD -- backend/src/main/resources/seed/wassce
