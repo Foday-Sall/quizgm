@@ -5,8 +5,10 @@ import { router } from '@/router';
 import { NetworkBanner } from '@/components/network-banner';
 import { ToastProvider } from '@/components/toast';
 import { Analytics } from '@vercel/analytics/react';
+import { loadBootstrap } from '@/lib/bootstrap';
 
-createRoot(document.getElementById('root')!).render(
+void loadBootstrap().then(() =>
+    createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <ToastProvider>
             <NetworkBanner />
@@ -14,4 +16,5 @@ createRoot(document.getElementById('root')!).render(
             <Analytics />
         </ToastProvider>
     </StrictMode>,
+    ),
 );

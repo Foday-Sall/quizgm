@@ -9,7 +9,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @ConfigurationProperties("quizgm")
 public record QuizGmProperties(
         String appUrl,
-        String frontendDir,
         String avatarDir,
         String timezone,
         String codeSecret,

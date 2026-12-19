@@ -27,8 +27,7 @@ spring:
       max-request-size: 3MB
   web:
     resources:
-      # The built frontend (frontend/ builds into ../dist) plus the bundled paper images.
-      static-locations: file:${quizgm.frontend-dir}/,classpath:/static/
+      # Only the bundled past-paper images; the frontend is deployed on Vercel.
       cache:
         cachecontrol:
           max-age: 30d
@@ -53,7 +52,6 @@ server:
 # Every value can be set by environment variable, e.g. QUIZGM_GOOGLE_CLIENT_ID.
 quizgm:
   app-url: ""
-  frontend-dir: ../dist
   avatar-dir: ./data/avatars
   timezone: Africa/Banjul
   code-secret: ""

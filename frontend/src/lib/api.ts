@@ -28,7 +28,7 @@ export class ApiError extends Error {
     }
 }
 
-const restBase = (): string => (window.QUIZGM?.restUrl ?? '/wp-json/quizgm/v1').replace(/\/+$/, '');
+const restBase = (): string => (window.QUIZGM?.restUrl ?? '/api').replace(/\/+$/, '');
 
 /** Plain permalinks make the base `/?rest_route=/quizgm/v1`, so a query string in the path must join with `&`. */
 const endpoint = (path: string): string => {

@@ -89,7 +89,7 @@ export async function resetPassword(email: string, code: string, password: strin
 
 /** Start the server-side OAuth flow; the plugin keeps the client secret off the browser. */
 export function startGoogleSignIn() {
-    const restBase = (window.QUIZGM?.restUrl ?? '/wp-json/quizgm/v1').replace(/\/+$/, '');
+    const restBase = (window.QUIZGM?.restUrl ?? '/api').replace(/\/+$/, '');
     window.location.assign(`${restBase}/google/start`);
 }
 

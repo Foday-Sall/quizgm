@@ -16,7 +16,7 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 
 /**
  * Session-cookie sign-in (stored in Postgres by Spring Session) plus a per-session CSRF token.
- * The token travels exactly like the old WordPress nonce: printed into the page, sent back as
+ * The token travels exactly like the old WordPress nonce: handed out by /api/session, sent back as
  * X-WP-Nonce and refreshed in the X-Quizgm-Nonce response header, so the frontend is unchanged.
  */
 @Configuration
@@ -26,7 +26,7 @@ public class SecurityConfig {
 
     private static final String[] PUBLIC_API = {
         "/api/login", "/api/register", "/api/verify-email", "/api/resend-verification",
-        "/api/forgot-password", "/api/reset-password", "/api/nonce", "/api/google/**"
+        "/api/forgot-password", "/api/reset-password", "/api/nonce", "/api/session", "/api/google/**"
     };
 
     @Bean

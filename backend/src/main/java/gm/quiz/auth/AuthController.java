@@ -1,13 +1,17 @@
 package gm.quiz.auth;
 
 import gm.quiz.auth.Forms.AuthForm;
+import gm.quiz.config.QuizGmProperties;
 import gm.quiz.web.ApiException;
 import gm.quiz.web.Limits;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -17,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Sign-in, sign-out, the nonce and the current user. */
+/** Sign-in, sign-out, the session bootstrap and the current user. */
 @RestController
 @RequestMapping("/api")
 public class AuthController {
@@ -27,15 +31,18 @@ public class AuthController {
     private final Turnstile turnstile;
     private final Limits limits;
     private final PasswordEncoder encoder;
+    private final QuizGmProperties props;
     /** Checked when the email is unknown, so a reply takes as long either way. */
     private final String decoyHash;
 
-    AuthController(Users users, Sessions sessions, Turnstile turnstile, Limits limits, PasswordEncoder encoder) {
+    AuthController(Users users, Sessions sessions, Turnstile turnstile, Limits limits, PasswordEncoder encoder,
+            QuizGmProperties props) {
         this.users = users;
         this.sessions = sessions;
         this.turnstile = turnstile;
         this.limits = limits;
         this.encoder = encoder;
+        this.props = props;
         this.decoyHash = encoder.encode(UUID.randomUUID().toString());
     }
 
@@ -63,6 +70,19 @@ public class AuthController {
     @PostMapping("/logout")
     public Map<String, Object> logout(HttpServletRequest request, HttpServletResponse response) {
         return sessions.signOut(request, response);
+    }
+
+    /** What the frontend needs before its first render; the WordPress plugin printed this into the page as window.QUIZGM. */
+    @GetMapping("/session")
+    public ResponseEntity<Map<String, Object>> session(HttpServletRequest request, @AuthenticationPrincipal Player player) {
+        var user = player == null ? null : users.byId(player.id()).map(User::profile).orElse(null);
+        var boot = new LinkedHashMap<String, Object>();
+        boot.put("restUrl", "/api");
+        boot.put("nonce", ((CsrfToken) request.getAttribute(CsrfToken.class.getName())).getToken());
+        boot.put("loggedIn", user != null);
+        boot.put("user", user);
+        boot.put("turnstileSiteKey", props.turnstileSiteKey());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(boot);
     }
 
     @GetMapping("/nonce")

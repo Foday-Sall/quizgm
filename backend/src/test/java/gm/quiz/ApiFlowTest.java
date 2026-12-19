@@ -59,9 +59,11 @@ class ApiFlowTest {
     }
 
     @Test
-    void appShellPrintsTheBootstrap() throws Exception {
-        String html = call(get("/learn"), 200).getResponse().getContentAsString();
-        assertTrue(html.contains("window.QUIZGM = {\"restUrl\":\"/api\""));
+    void sessionGivesTheFrontendItsBootstrap() throws Exception {
+        JsonNode boot = body(call(get("/api/session"), 200));
+        assertEquals("/api", boot.get("restUrl").asText());
+        assertFalse(boot.get("loggedIn").asBoolean());
+        assertFalse(boot.get("nonce").asText().isEmpty());
     }
 
     @Test

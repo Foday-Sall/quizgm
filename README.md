@@ -2,52 +2,59 @@
 
 GABECE / WASSCE practice app: topic quizzes, 165 past papers, hearts, XP and streaks.
 
-- `backend/` — Spring Boot 3 (Java 21, Maven): REST API, sign-in, grading, PostgreSQL via Flyway.
-- `frontend/` — the React app (Vite). It builds into `dist/`, which the backend serves.
+- `backend/` — Spring Boot 3 (Java 21, Maven): REST API under `/api`, Spring Data JPA (Hibernate) on PostgreSQL, Flyway, Spring Security + Spring Session.
+- `frontend/` — the React app (Vite), deployed on Vercel.
 
-## Run it
+## How the two fit together
+
+Vercel serves the frontend and forwards `/api/*` and `/wassce-papers/*` to the backend (`frontend/vercel.json`).
+To the browser it is one site, so the session cookie works and no CORS is needed. On start the frontend
+calls `GET /api/session` for its nonce, signed-in user and Turnstile key.
+
+## Deploy
+
+**Backend** (any server with Docker, e.g. the VPS): `cp .env.example .env`, fill it in, then `docker compose up -d --build`.
+Put it behind HTTPS on its own domain (e.g. `https://api.quiz.gm`).
+
+**Frontend** (Vercel): import this repo, set **Root Directory** to `frontend`. In `frontend/vercel.json`, replace
+`https://api.quiz.gm` with your backend's address. Then set `QUIZGM_APP_URL` on the backend to the Vercel site's
+address (e.g. `https://quiz.gm`), because Google sign-in redirects there.
+
+## Develop
 
 ```bash
-cp .env.example .env              # then set DATABASE_PASSWORD
-docker compose up --build        # http://localhost:8080
-```
-
-Or by hand (needs Java 21, Node 22 and a Postgres database and user named `quizgm`; put its password in `DATABASE_PASSWORD`):
-
-```bash
-cd frontend && npm ci && npm run build     # writes ../dist
-cd ../backend && mvn spring-boot:run       # http://localhost:8080
+cp .env.example .env && docker compose up -d db     # Postgres (set DATABASE_PASSWORD first)
+cd backend && mvn spring-boot:run                     # API on :8080
+cd frontend && npm ci && npm run dev                  # app on :5173, /api proxied to :8080
 ```
 
 On first start the backend seeds the practice quizzes and imports every past paper in
 `backend/src/main/resources/seed/papers/`. A changed paper file is re-imported on the next start.
 
-## Settings
+## Backend settings
 
-Set these as environment variables (see `.env.example`); they replace the old WordPress settings screen.
+Environment variables (see `.env.example`); they replace the old WordPress settings screen.
 
 | Variable | What it does |
 | --- | --- |
 | `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Postgres connection |
-| `QUIZGM_APP_URL` | Public origin, e.g. `https://quiz.gm` (used for Google sign-in redirects) |
+| `QUIZGM_APP_URL` | The frontend's public address, e.g. `https://quiz.gm` (Google sign-in redirects) |
 | `QUIZGM_CODE_SECRET` | Secret for the emailed 6-digit codes. Set it, or codes stop working after a restart |
 | `QUIZGM_ADMIN_EMAIL`, `QUIZGM_ADMIN_PASSWORD` | Creates the first staff account (role `ADMIN`) |
 | `QUIZGM_GOOGLE_CLIENT_ID`, `QUIZGM_GOOGLE_CLIENT_SECRET` | Google sign-in. Redirect URI: `<app url>/api/google/callback` |
 | `QUIZGM_TURNSTILE_SITE_KEY`, `QUIZGM_TURNSTILE_SECRET` | Cloudflare Turnstile on sign-in, sign-up and reset |
 | `QUIZGM_RESEND_API_KEY`, `QUIZGM_RESEND_FROM` | Sends the code emails through Resend |
 | `QUIZGM_LOG_EMAIL_CODES=true` | Development only: logs emails instead of sending them |
-| `COOKIE_SECURE=true`, `FORWARD_HEADERS=native` | Behind HTTPS and a reverse proxy such as nginx |
+| `COOKIE_SECURE=true`, `FORWARD_HEADERS=native` | In production, behind HTTPS and Vercel's proxy |
 
 ## API
 
-Everything is under `/api` with the same paths and JSON as the old `wp-json/quizgm/v1` routes, so the
-frontend did not change. Sign-in is an HttpOnly session cookie stored in Postgres (Spring Session), and
-every write sends the CSRF token as `X-WP-Nonce`, refreshed in the `X-Quizgm-Nonce` response header.
+The same paths and JSON as the old `wp-json/quizgm/v1` routes, now under `/api`. Every write sends the
+CSRF token as `X-WP-Nonce`, refreshed in the `X-Quizgm-Nonce` response header.
 
 Staff endpoints (role `ADMIN`): `GET /api/admin/users?sort=last_sign_in|joined|xp&page=1`,
 `GET /api/admin/users/{id}/attempts`, `PUT /api/admin/users/{id}/role` with `{"role":"PRO"}`.
 
 ## Tests
 
-`cd backend && mvn verify` runs the API flow test against the Postgres above. CI runs it on every push,
-plus the frontend build.
+`cd backend && mvn verify` runs the API flow test against Postgres. CI runs it on every push, plus the frontend build.

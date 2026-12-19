@@ -1,4 +1,4 @@
-# cp .env.example .env, set DATABASE_PASSWORD, then: docker compose up --build  ->  http://localhost:8080
+# cp .env.example .env, set DATABASE_PASSWORD, then: docker compose up -d --build  ->  API on http://localhost:8080
 services:
   db:
     image: postgres:17
