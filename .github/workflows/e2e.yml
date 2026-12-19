@@ -11,7 +11,7 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:17
@@ -77,6 +77,19 @@ jobs:
           BACKEND_LOG: ${{ github.workspace }}/backend.log
         run: mvn -B -ntp verify
 
+      - name: Make phone-friendly mp4 videos and a frame sheet per device
+        if: always()
+        working-directory: e2e/target
+        run: |
+          mkdir -p mp4 sheets
+          for f in devices/*.webm; do
+            n=$(basename "$f" .webm)
+            ffmpeg -loglevel error -y -i "$f" -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p "mp4/$n.mp4"
+            ffmpeg -loglevel error -y -i "$f" -vf "fps=1/4,scale=240:-2,tile=6x2" -frames:v 1 "sheets/$n.png" || true
+          done
+          rm -rf devices videos-raw
+          ls mp4 | wc -l
+
       - name: Errors in the backend log
         if: always()
         run: grep -nE " (ERROR|WARN) " backend.log | grep -v "Resend is not set up" | tail -n 40 || echo "none"
@@ -89,6 +102,9 @@ jobs:
           path: |
             e2e/target/screenshots
             e2e/target/videos
+            e2e/target/mp4
+            e2e/target/sheets
+            e2e/target/layout-report.txt
             e2e/target/traces
             e2e/target/surefire-reports
             e2e/target/browser-console.log
