@@ -10,7 +10,7 @@ on:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
       postgres:
@@ -45,7 +45,10 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Make a staff password for this run
-        run: echo "QUIZGM_ADMIN_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+        run: |
+          pw=$(openssl rand -hex 16)
+          echo "::add-mask::$pw"
+          echo "QUIZGM_ADMIN_PASSWORD=$pw" >> "$GITHUB_ENV"
 
       - name: Build and start the backend
         run: |
