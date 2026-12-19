@@ -1,0 +1,94 @@
+name: E2E
+
+# Runs the whole app inside Actions the way it runs in production: Postgres, the Spring Boot jar,
+# and the built frontend with /api forwarded to the backend (as vercel.json does). Then Playwright for
+# Java signs up, signs in and out, resets a password, plays a quiz and opens past papers in a real browser.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: quizgm
+          POSTGRES_USER: quizgm
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U quizgm"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: jdbc:postgresql://localhost:5432/quizgm
+      DATABASE_USER: quizgm
+      QUIZGM_APP_URL: http://localhost:4173
+      QUIZGM_LOG_EMAIL_CODES: "true"
+      QUIZGM_ADMIN_EMAIL: admin@e2e.test
+      APP_URL: http://localhost:4173
+      API_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Make a staff password for this run
+        run: echo "QUIZGM_ADMIN_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+
+      - name: Build and start the backend
+        run: |
+          mvn -B -ntp -q -f backend/pom.xml -DskipTests package
+          nohup java -jar backend/target/quizgm.jar > backend.log 2>&1 &
+
+      - name: Build and serve the frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          nohup npx vite preview --port 4173 --strictPort > ../frontend.log 2>&1 &
+
+      - name: Install the browser
+        working-directory: e2e
+        run: mvn -B -ntp -q test-compile exec:java -Dexec.classpathScope=test -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+
+      - name: Wait until both are up
+        run: |
+          for i in $(seq 90); do curl -fs localhost:8080/actuator/health > /dev/null && curl -fs localhost:4173 > /dev/null && break; sleep 2; done
+          curl -fsS localhost:8080/actuator/health && echo
+
+      - name: Browser tests
+        working-directory: e2e
+        env:
+          BACKEND_LOG: ${{ github.workspace }}/backend.log
+        run: mvn -B -ntp verify
+
+      - name: Errors in the backend log
+        if: always()
+        run: grep -nE " (ERROR|WARN) " backend.log | grep -v "Resend is not set up" | tail -n 40 || echo "none"
+
+      - name: Upload screenshots, videos, traces and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: |
+            e2e/target/screenshots
+            e2e/target/videos
+            e2e/target/traces
+            e2e/target/surefire-reports
+            e2e/target/browser-console.log
+            backend.log
+            frontend.log
+          retention-days: 14
