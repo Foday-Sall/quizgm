@@ -1,5 +1,6 @@
 package gm.quiz.quiz;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.auth.Player;
 import gm.quiz.web.Limits;
 import java.time.Duration;

@@ -1,5 +1,6 @@
 package gm.quiz.quiz;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.config.QuizGmProperties;
 import java.time.Instant;
 import java.time.LocalDate;

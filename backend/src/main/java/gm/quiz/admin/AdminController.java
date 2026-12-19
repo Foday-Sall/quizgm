@@ -1,5 +1,6 @@
 package gm.quiz.admin;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.auth.Users;
 import gm.quiz.web.ApiException;
 import jakarta.persistence.EntityManager;

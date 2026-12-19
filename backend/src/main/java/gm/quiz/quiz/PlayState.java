@@ -1,5 +1,6 @@
 package gm.quiz.quiz;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.web.ApiException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;

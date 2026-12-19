@@ -1,5 +1,6 @@
 package gm.quiz.quiz;
 
+import lombok.RequiredArgsConstructor;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import gm.quiz.auth.Player;
 import gm.quiz.web.ApiException;

@@ -1,5 +1,6 @@
 package gm.quiz.auth;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.config.SecurityConfig;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

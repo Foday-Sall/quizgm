@@ -1,5 +1,6 @@
 package gm.quiz.quiz;
 
+import lombok.RequiredArgsConstructor;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;

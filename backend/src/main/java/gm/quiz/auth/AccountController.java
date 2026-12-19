@@ -1,5 +1,6 @@
 package gm.quiz.auth;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.auth.Forms.AuthForm;
 import gm.quiz.auth.Forms.RegisterForm;
 import gm.quiz.auth.Forms.ResetForm;

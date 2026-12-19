@@ -1,5 +1,6 @@
 package gm.quiz.auth;
 
+import lombok.RequiredArgsConstructor;
 import gm.quiz.config.QuizGmProperties;
 import java.util.List;
 import java.util.Map;
