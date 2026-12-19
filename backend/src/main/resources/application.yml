@@ -33,6 +33,17 @@ spring:
           max-age: 30d
           cache-public: true
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  # Swagger UI at /swagger-ui.html; set SPRINGDOC_API_DOCS_ENABLED=false to hide it.
+  api-docs:
+    enabled: ${SPRINGDOC_API_DOCS_ENABLED:true}
+
 server:
   port: ${PORT:8080}
   # Set FORWARD_HEADERS=native behind nginx so rate limits see the real client address.

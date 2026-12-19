@@ -1,10 +1,14 @@
 package gm.quiz.config;
 
+import gm.quiz.auth.GoogleLogin;
 import gm.quiz.web.ErrorHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.oauth2.client.CommonOAuth2Provider;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository;
+import org.springframework.security.oauth2.client.web.HttpSessionOAuth2AuthorizedClientRepository;
 import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CsrfException;
@@ -26,7 +30,7 @@ public class SecurityConfig {
 
     private static final String[] PUBLIC_API = {
         "/api/login", "/api/register", "/api/verify-email", "/api/resend-verification",
-        "/api/forgot-password", "/api/reset-password", "/api/nonce", "/api/session", "/api/google/**"
+        "/api/forgot-password", "/api/reset-password", "/api/nonce", "/api/session", "/api/google/**", "/api/oauth2/**"
     };
 
     @Bean
@@ -43,7 +47,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrf) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrf, QuizGmProperties props, GoogleLogin google)
+            throws Exception {
         http.csrf(c -> c.csrfTokenRepository(csrf).csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(PUBLIC_API).permitAll()
@@ -65,6 +70,21 @@ public class SecurityConfig {
                 .logout(l -> l.disable())
                 .requestCache(r -> r.disable())
                 .addFilterAfter(new NonceFilter(), CsrfFilter.class);
+        if (props.googleReady()) {
+            // Google's redirect lands on the frontend's address (Vercel forwards /api), so build it from QUIZGM_APP_URL when set.
+            String base = QuizGmProperties.present(props.appUrl()) ? props.appUrl().replaceAll("/+$", "") : "{baseUrl}";
+            var registration = CommonOAuth2Provider.GOOGLE.getBuilder("google")
+                    .clientId(props.googleClientId()).clientSecret(props.googleClientSecret())
+                    .redirectUri(base + "/api/oauth2/callback/{registrationId}").build();
+            http.oauth2Login(o -> o
+                    .loginPage("/api/google/start")
+                    .clientRegistrationRepository(new InMemoryClientRegistrationRepository(registration))
+                    .authorizedClientRepository(new HttpSessionOAuth2AuthorizedClientRepository())
+                    .authorizationEndpoint(a -> a.baseUri("/api/oauth2/authorization"))
+                    .redirectionEndpoint(r -> r.baseUri("/api/oauth2/callback/*"))
+                    .successHandler(google)
+                    .failureHandler((request, response, ex) -> google.failed(request, response)));
+        }
         return http.build();
     }
 }

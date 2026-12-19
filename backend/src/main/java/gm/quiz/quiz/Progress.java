@@ -12,6 +12,7 @@ import java.util.Objects;
 import org.springframework.stereotype.Service;
 
 /** Server-owned hearts, XP, streak and topic completion. The browser may only change the exam-system preference. */
+@RequiredArgsConstructor
 @Service
 public class Progress {
 
@@ -24,11 +25,6 @@ public class Progress {
 
     private final PlayerProgress.Repo progress;
     private final QuizGmProperties props;
-
-    Progress(PlayerProgress.Repo progress, QuizGmProperties props) {
-        this.progress = progress;
-        this.props = props;
-    }
 
     /** Refill is worked out from the stored start time, so reading needs no write. */
     public View read(long userId) {

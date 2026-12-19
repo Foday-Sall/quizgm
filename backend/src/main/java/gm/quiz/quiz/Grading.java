@@ -2,6 +2,10 @@ package gm.quiz.quiz;
 
 import gm.quiz.auth.Forms;
 import gm.quiz.web.ApiException;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -10,11 +14,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Server-side grading: score, hearts, XP and streak are worked out here, never trusted from the browser. */
+@RequiredArgsConstructor
 @Service
 public class Grading {
 
-    public record Request(List<Long> questionIds, List<Integer> answers, String kind, Long paperId, String subject, String topicId,
-            String mode, String title) {}
+    private static final String INCOMPLETE = "That quiz result is incomplete.";
+    private static final String INVALID_QUESTIONS = "That quiz contains invalid questions.";
+    private static final String INVALID_ANSWER = "That quiz contains an invalid answer.";
+
+    public record Request(
+            @NotNull(message = INCOMPLETE) @Size(min = 1, max = 100, message = INCOMPLETE)
+                    List<@NotNull(message = INVALID_QUESTIONS) @Positive(message = INVALID_QUESTIONS) Long> questionIds,
+            @NotNull(message = INCOMPLETE) @Size(min = 1, max = 100, message = INCOMPLETE)
+                    List<@NotNull(message = INVALID_ANSWER) @Min(value = -2, message = INVALID_ANSWER) Integer> answers,
+            String kind, Long paperId, String subject, String topicId, String mode, String title) {}
 
     public record Graded(Integer answer, String explanation) {}
 
@@ -30,25 +43,12 @@ public class Grading {
     private final Paper.Repo papers;
     private final Attempt.Repo attempts;
 
-    Grading(Questions questions, PlayState playState, Progress progress, Quiz.Repo quizzes, Paper.Repo papers, Attempt.Repo attempts) {
-        this.questions = questions;
-        this.playState = playState;
-        this.progress = progress;
-        this.quizzes = quizzes;
-        this.papers = papers;
-        this.attempts = attempts;
-    }
-
     @Transactional
     public Result grade(long userId, Request r) {
         var ids = r.questionIds();
         var answers = r.answers();
-        if (ids == null || answers == null || ids.isEmpty() || ids.size() > 100 || ids.size() != answers.size()) {
-            throw invalid("That quiz result is incomplete.");
-        }
-        if (ids.stream().anyMatch(id -> id == null || id < 1) || new HashSet<>(ids).size() != ids.size()) {
-            throw invalid("That quiz contains invalid questions.");
-        }
+        if (ids.size() != answers.size()) throw invalid(INCOMPLETE);
+        if (new HashSet<>(ids).size() != ids.size()) throw invalid(INVALID_QUESTIONS);
         var scope = Questions.Scope.of(r.kind(), r.paperId(), r.subject(), r.topicId());
         var served = playState.lockForGrade(userId, scope.kind(), ids);
         var rows = questions.find(scope, ids);
@@ -61,7 +61,7 @@ public class Grading {
             var row = rows.get(ids.get(i));
             Integer answer = answers.get(i);
             // -1 means unanswered, -2 means skipped.
-            if (answer == null || answer < -2 || answer >= row.options().size()) throw invalid("That quiz contains an invalid answer.");
+            if (answer >= row.options().size()) throw invalid(INVALID_ANSWER);
             Integer locked = served.get(ids.get(i));
             if (locked != null && !locked.equals(answer)) throw invalid("Your answers do not match the questions you checked.");
             if (row.answer() != null) known++;

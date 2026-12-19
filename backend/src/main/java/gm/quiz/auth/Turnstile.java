@@ -13,6 +13,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /** Cloudflare Turnstile on sign-in, sign-up and password reset; off until both keys are set. */
+@RequiredArgsConstructor
 @Component
 public class Turnstile {
 
@@ -21,12 +22,6 @@ public class Turnstile {
     private final QuizGmProperties props;
     private final RestClient http;
     private final Limits limits;
-
-    Turnstile(QuizGmProperties props, RestClient http, Limits limits) {
-        this.props = props;
-        this.http = http;
-        this.limits = limits;
-    }
 
     public void check(HttpServletRequest request) {
         if (!props.turnstileReady()) return;

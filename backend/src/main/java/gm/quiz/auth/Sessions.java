@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Starts and ends cookie sessions; every sign-in path (password, email code, Google) goes through here. */
+@RequiredArgsConstructor
 @Service
 public class Sessions {
 
@@ -24,12 +25,6 @@ public class Sessions {
     private final CsrfTokenRepository csrf;
     private final Users users;
     private final EntityManager em;
-
-    Sessions(CsrfTokenRepository csrf, Users users, EntityManager em) {
-        this.csrf = csrf;
-        this.users = users;
-        this.em = em;
-    }
 
     /** New session id (no fixation), the player in the session, and a fresh nonce for it. */
     public Map<String, Object> signIn(User user, HttpServletRequest request, HttpServletResponse response) {

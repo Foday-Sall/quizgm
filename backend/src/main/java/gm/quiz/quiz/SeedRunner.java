@@ -25,6 +25,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /** On start-up: practice quizzes once, each bundled paper file when its content changes, and the first admin. */
+@RequiredArgsConstructor
 @Component
 public class SeedRunner implements ApplicationRunner {
 
@@ -52,23 +53,6 @@ public class SeedRunner implements ApplicationRunner {
     private final ContentService content;
     private final QuizGmProperties props;
     private final PasswordEncoder encoder;
-
-    SeedRunner(EntityManager em, TransactionTemplate tx, ObjectMapper json, Quiz.Repo quizzes, Question.Repo questions, Paper.Repo papers,
-            PaperQuestion.Repo paperQuestions, SeedFile.Repo seedFiles, Users users, ContentService content, QuizGmProperties props,
-            PasswordEncoder encoder) {
-        this.em = em;
-        this.tx = tx;
-        this.json = json;
-        this.quizzes = quizzes;
-        this.questions = questions;
-        this.papers = papers;
-        this.paperQuestions = paperQuestions;
-        this.seedFiles = seedFiles;
-        this.users = users;
-        this.content = content;
-        this.props = props;
-        this.encoder = encoder;
-    }
 
     @Override
     public void run(ApplicationArguments args) {

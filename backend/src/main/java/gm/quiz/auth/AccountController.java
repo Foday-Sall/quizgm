@@ -1,10 +1,13 @@
 package gm.quiz.auth;
 
 import gm.quiz.auth.Forms.AuthForm;
+import gm.quiz.auth.Forms.RegisterForm;
+import gm.quiz.auth.Forms.ResetForm;
 import gm.quiz.web.ApiException;
 import gm.quiz.web.Limits;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
@@ -16,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Sign-up with an emailed code, and password reset. Replies never reveal whether an email has an account. */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api")
 public class AccountController {
@@ -35,17 +39,8 @@ public class AccountController {
     private final Limits limits;
     private final PasswordEncoder encoder;
 
-    AccountController(Users users, Codes codes, Sessions sessions, Turnstile turnstile, Limits limits, PasswordEncoder encoder) {
-        this.users = users;
-        this.codes = codes;
-        this.sessions = sessions;
-        this.turnstile = turnstile;
-        this.limits = limits;
-        this.encoder = encoder;
-    }
-
     @PostMapping("/register")
-    public Map<String, Object> register(@RequestBody AuthForm form, HttpServletRequest request) {
+    public Map<String, Object> register(@Valid @RequestBody RegisterForm form, HttpServletRequest request) {
         turnstile.check(request);
         String name = Forms.text(form.name(), 80);
         String email = Forms.email(form.email());
@@ -53,7 +48,6 @@ public class AccountController {
         if (!limits.perVisitor(request, "register", email, 3, MINUTE) || !limits.perVisitor(request, "register-ip", "signup", 30, HOUR)) {
             throw ApiException.throttled("Please wait before trying again.");
         }
-        Forms.checkPassword(form.password());
         var existing = users.byEmail(email);
         if (existing.isPresent()) {
             if (!existing.get().emailVerified()) sendOtp(existing.get().id(), email);
@@ -106,12 +100,11 @@ public class AccountController {
     }
 
     @PostMapping("/reset-password")
-    public Map<String, Object> reset(@RequestBody AuthForm form, HttpServletRequest request) {
+    public Map<String, Object> reset(@Valid @RequestBody ResetForm form, HttpServletRequest request) {
         String email = Forms.email(form.email());
         if (!limits.perVisitor(request, "reset-verify", email, 12, QUARTER)) {
             throw ApiException.throttled("Too many code attempts. Wait a while and try again.");
         }
-        Forms.checkPassword(form.password());
         String code = Forms.digits(form.code());
         var user = find(email);
         if (user.isEmpty() || user.get().isAdmin() || code.length() != 6 || !codes.check(user.get().id(), "reset", code)) {

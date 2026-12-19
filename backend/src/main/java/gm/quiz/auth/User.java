@@ -7,10 +7,17 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
 
 /** A player or staff account. Sign-in counters are left unmapped and change through Users' queries. */
 @Entity
 @Table(name = "users")
+@Getter
+@Accessors(fluent = true)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
     @Id
@@ -32,8 +39,6 @@ public class User {
     @Column(insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    protected User() {}
-
     User(String email, String passwordHash, String name, String role, boolean emailVerified, String authMethod) {
         this.email = email;
         this.passwordHash = passwordHash;
@@ -41,34 +46,6 @@ public class User {
         this.role = role;
         this.emailVerified = emailVerified;
         this.authMethod = authMethod;
-    }
-
-    public long id() {
-        return id;
-    }
-
-    public String email() {
-        return email;
-    }
-
-    public String passwordHash() {
-        return passwordHash;
-    }
-
-    public String role() {
-        return role;
-    }
-
-    public boolean emailVerified() {
-        return emailVerified;
-    }
-
-    public String googleSub() {
-        return googleSub;
-    }
-
-    public String avatarFile() {
-        return avatarFile;
     }
 
     public boolean isAdmin() {

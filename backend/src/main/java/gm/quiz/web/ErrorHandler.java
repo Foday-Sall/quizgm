@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -27,6 +28,14 @@ public class ErrorHandler {
     })
     ResponseEntity<Map<String, Object>> badInput(Exception e) {
         return body(400, "rest_invalid_param", "Some of the details sent were not valid.");
+    }
+
+    /** Bean Validation failures: the constraint's own message is the sentence the form shows. */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException e) {
+        String message = e.getBindingResult().getAllErrors().stream().findFirst()
+                .map(error -> error.getDefaultMessage()).orElse("Some of the details sent were not valid.");
+        return body(400, "rest_invalid_param", message);
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)

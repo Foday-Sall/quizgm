@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /** What the wp-admin Users screen showed: players with XP, streak, hearts, attempts, status and last sign-in. ADMIN only. */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -32,11 +33,6 @@ public class AdminController {
 
     private final EntityManager em;
     private final Users users;
-
-    AdminController(EntityManager em, Users users) {
-        this.em = em;
-        this.users = users;
-    }
 
     @GetMapping("/users")
     public List<PlayerRow> users(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "joined") String sort) {

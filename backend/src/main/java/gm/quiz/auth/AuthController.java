@@ -1,11 +1,12 @@
 package gm.quiz.auth;
 
-import gm.quiz.auth.Forms.AuthForm;
+import gm.quiz.auth.Forms.LoginForm;
 import gm.quiz.config.QuizGmProperties;
 import gm.quiz.web.ApiException;
 import gm.quiz.web.Limits;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -47,12 +48,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody AuthForm form, HttpServletRequest request, HttpServletResponse response) {
+    public Map<String, Object> login(@Valid @RequestBody LoginForm form, HttpServletRequest request, HttpServletResponse response) {
         turnstile.check(request);
         String email = Forms.email(form.email());
-        if (email == null || form.password() == null) {
-            throw ApiException.bad("quizgm_invalid_input", "Enter your email address and password.");
-        }
+        if (email == null) throw ApiException.bad("quizgm_invalid_input", "Enter your email address and password.");
         var user = users.byEmail(email);
         if (!limits.perVisitor(request, "login", email, 8, Duration.ofMinutes(1)) || user.map(User::isLocked).orElse(false)) {
             throw ApiException.throttled("Too many attempts. Please wait before trying again.");

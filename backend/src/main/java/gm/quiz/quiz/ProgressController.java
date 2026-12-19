@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Progress, the exam-system preference and the recent attempt history (written only by grading). */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api")
 public class ProgressController {
@@ -25,13 +26,6 @@ public class ProgressController {
     private final Attempt.Repo attempts;
     private final Limits limits;
     private final TransactionTemplate tx;
-
-    ProgressController(Progress progress, Attempt.Repo attempts, Limits limits, TransactionTemplate tx) {
-        this.progress = progress;
-        this.attempts = attempts;
-        this.limits = limits;
-        this.tx = tx;
-    }
 
     @GetMapping("/progress")
     public Progress.View read(@AuthenticationPrincipal Player player) {

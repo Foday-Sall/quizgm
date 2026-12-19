@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -25,8 +26,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-/** Runs against a real Postgres (see .github/workflows/ci.yml), the same way the browser talks to the API. */
+/** Runs against a real Postgres started by Testcontainers, the same way the browser talks to the API. */
 @SpringBootTest(properties = "quizgm.admin-email=admin@quiz.test")
+@Import(TestDatabase.class)
 @AutoConfigureMockMvc
 class ApiFlowTest {
 

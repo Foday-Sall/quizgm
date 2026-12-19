@@ -11,6 +11,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /** Plain-text email through Resend. Without a key, mail is only logged (codes too, if log-email-codes is on). */
+@RequiredArgsConstructor
 @Component
 public class Mailer {
 
@@ -19,11 +20,6 @@ public class Mailer {
 
     private final QuizGmProperties props;
     private final RestClient http;
-
-    Mailer(QuizGmProperties props, RestClient http) {
-        this.props = props;
-        this.http = http;
-    }
 
     public boolean send(String to, String subject, String text) {
         if (!props.resendReady()) {

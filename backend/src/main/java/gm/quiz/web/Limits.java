@@ -1,20 +1,29 @@
 package gm.quiz.web;
 
+import io.github.bucket4j.BucketConfiguration;
+import io.github.bucket4j.distributed.ExpirationAfterWriteStrategy;
+import io.github.bucket4j.distributed.jdbc.PrimaryKeyMapper;
+import io.github.bucket4j.postgresql.Bucket4jPostgreSQL;
+import io.github.bucket4j.postgresql.PostgreSQLSelectForUpdateBasedProxyManager;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import javax.sql.DataSource;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/** Fixed-window request limits for visitors and signed-in players, held in memory per app instance. */
+/** Request limits for visitors and signed-in players, kept in Postgres by Bucket4j so every app instance shares them. */
 @Component
 public class Limits {
 
-    private record Window(int count, long endsAt) {}
+    private final PostgreSQLSelectForUpdateBasedProxyManager<String> buckets;
 
-    private final Map<String, Window> hits = new ConcurrentHashMap<>();
+    Limits(DataSource dataSource) {
+        this.buckets = Bucket4jPostgreSQL.selectForUpdateBasedBuilder(dataSource)
+                .primaryKeyMapper(PrimaryKeyMapper.STRING)
+                .expirationAfterWrite(ExpirationAfterWriteStrategy.basedOnTimeForRefillingBucketUpToMax(Duration.ofMinutes(1)))
+                .build();
+    }
 
     public boolean perVisitor(HttpServletRequest request, String purpose, String identity, int limit, Duration window) {
         String who = identity == null ? "" : identity.toLowerCase(Locale.ROOT);
@@ -29,17 +38,16 @@ public class Limits {
         if (!perUser(userId, purpose, limit, window)) throw ApiException.throttled(message);
     }
 
+    /** `limit` requests per `window`, all given back together when the window ends. */
     private boolean hit(String key, int limit, Duration window) {
-        long now = System.currentTimeMillis();
-        Window current = hits.compute(key, (k, old) -> old == null || old.endsAt() <= now
-                ? new Window(1, now + window.toMillis())
-                : new Window(old.count() + 1, old.endsAt()));
-        return current.count() <= limit;
+        var config = BucketConfiguration.builder().addLimit(l -> l.capacity(limit).refillIntervally(limit, window)).build();
+        return buckets.builder().build(key, () -> config).tryConsume(1);
     }
 
-    @Scheduled(fixedDelay = 60_000)
-    void sweep() {
-        long now = System.currentTimeMillis();
-        hits.values().removeIf(w -> w.endsAt() <= now);
+    @Scheduled(fixedDelay = 600_000)
+    void removeExpired() {
+        while (buckets.removeExpired(1_000) >= 1_000) {
+            // keep going while there may be more
+        }
     }
 }

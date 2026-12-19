@@ -1,6 +1,9 @@
 package gm.quiz.auth;
 
 import gm.quiz.web.ApiException;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -11,8 +14,21 @@ public final class Forms {
 
     private Forms() {}
 
-    /** One form shape for every account endpoint; each reads the fields it needs. */
-    public record AuthForm(String name, String email, String password, String code) {}
+    public static final String INVALID = "Some of the details sent were not valid.";
+    private static final String SIGN_IN = "Enter your email address and password.";
+    private static final String SIGN_UP = "Enter your full name and a valid email address.";
+    private static final String PASSWORD = "Choose a password between 10 and 200 characters.";
+
+    /** Code and resend forms: they answer the same way whatever is sent, so nothing is required here. */
+    public record AuthForm(String email, String code) {}
+
+    public record LoginForm(@NotBlank(message = SIGN_IN) String email, @NotNull(message = SIGN_IN) String password) {}
+
+    public record RegisterForm(@NotBlank(message = SIGN_UP) String name, @NotBlank(message = SIGN_UP) String email,
+            @NotNull(message = PASSWORD) @Size(min = 10, max = 200, message = PASSWORD) String password) {}
+
+    public record ResetForm(String email, String code,
+            @NotNull(message = PASSWORD) @Size(min = 10, max = 200, message = PASSWORD) String password) {}
 
     /** A lower-cased, valid email address, or null. */
     public static String email(String raw) {
@@ -30,13 +46,6 @@ public final class Forms {
 
     public static String digits(String raw) {
         return raw == null ? "" : raw.replaceAll("\\D", "");
-    }
-
-    public static void checkPassword(String password) {
-        int length = password == null ? 0 : password.length();
-        if (length < 10 || length > 200) {
-            throw ApiException.bad("quizgm_weak_password", "Choose a password between 10 and 200 characters.");
-        }
     }
 
     public static ApiException badCode() {

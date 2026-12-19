@@ -8,6 +8,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 
 /** Loads answer keys for given question ids, only within the quiz the player says they are in. */
+@RequiredArgsConstructor
 @Component
 public class Questions {
 
@@ -27,11 +28,6 @@ public class Questions {
 
     private final Question.Repo questions;
     private final PaperQuestion.Repo paperQuestions;
-
-    Questions(Question.Repo questions, PaperQuestion.Repo paperQuestions) {
-        this.questions = questions;
-        this.paperQuestions = paperQuestions;
-    }
 
     /** Like WordPress's sanitize_key: lower-case letters, digits, dashes and underscores. */
     public static String key(String value) {

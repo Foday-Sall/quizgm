@@ -1,8 +1,13 @@
 package gm.quiz.quiz;
 
+import gm.quiz.auth.Forms;
 import gm.quiz.auth.Player;
 import gm.quiz.web.ApiException;
 import gm.quiz.web.Limits;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,11 +21,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Answer checks, the 50:50 lifeline and grading, only for questions served to this player. */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/quiz")
 public class PlayController {
 
-    public record Ask(Long questionId, Integer choice, String kind, Long paperId, String subject, String topicId) {
+    public record Ask(@NotNull(message = Forms.INVALID) @Positive(message = Forms.INVALID) Long questionId,
+            @PositiveOrZero(message = Forms.INVALID) Integer choice, String kind, Long paperId, String subject, String topicId) {
         Questions.Scope scope() {
             return Questions.Scope.of(kind, paperId, subject, topicId);
         }
@@ -33,19 +40,10 @@ public class PlayController {
     private final Grading grading;
     private final Limits limits;
 
-    PlayController(Questions questions, PlayState playState, Grading grading, Limits limits) {
-        this.questions = questions;
-        this.playState = playState;
-        this.grading = grading;
-        this.limits = limits;
-    }
-
     @PostMapping("/check")
-    public CheckReply check(@AuthenticationPrincipal Player player, @RequestBody Ask ask) {
+    public CheckReply check(@AuthenticationPrincipal Player player, @Valid @RequestBody Ask ask) {
         limits.requireUser(player.id(), "answer-check", 60, Duration.ofMinutes(1), "Too many answer checks. Please slow down.");
-        if (ask.questionId() == null || ask.questionId() < 1 || ask.choice() == null || ask.choice() < 0) {
-            throw ApiException.bad("rest_invalid_param", "Some of the details sent were not valid.");
-        }
+        if (ask.choice() == null) throw ApiException.bad("rest_invalid_param", Forms.INVALID);
         var scope = ask.scope();
         var row = questions.find(scope, List.of(ask.questionId())).get(ask.questionId());
         if (row == null) throw ApiException.bad("quizgm_invalid_question", "That question could not be checked.");
@@ -56,9 +54,8 @@ public class PlayController {
     }
 
     @PostMapping("/half")
-    public Map<String, Object> half(@AuthenticationPrincipal Player player, @RequestBody Ask ask) {
+    public Map<String, Object> half(@AuthenticationPrincipal Player player, @Valid @RequestBody Ask ask) {
         limits.requireUser(player.id(), "quiz-half", 6, Duration.ofMinutes(1), "Too many lifeline requests.");
-        if (ask.questionId() == null || ask.questionId() < 1) throw ApiException.bad("rest_invalid_param", "Some of the details sent were not valid.");
         var scope = ask.scope();
         var row = questions.find(scope, List.of(ask.questionId())).get(ask.questionId());
         if (row == null) throw ApiException.bad("quizgm_invalid_question", "That question could not be found.");
@@ -72,7 +69,7 @@ public class PlayController {
     }
 
     @PostMapping("/grade")
-    public Grading.Result grade(@AuthenticationPrincipal Player player, @RequestBody Grading.Request request) {
+    public Grading.Result grade(@AuthenticationPrincipal Player player, @Valid @RequestBody Grading.Request request) {
         limits.requireUser(player.id(), "quiz-grade", 1, Duration.ofSeconds(5), "Please wait a few seconds before submitting another result.");
         return grading.grade(player.id(), request);
     }

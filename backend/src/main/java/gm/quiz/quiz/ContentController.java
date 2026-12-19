@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Read-only quiz content. Topic quizzes and papers never include answer keys; practice does, so phones can check offline. */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api")
 public class ContentController {
@@ -39,16 +40,6 @@ public class ContentController {
     private final PaperQuestion.Repo paperQuestions;
     private final PlayState playState;
     private final Limits limits;
-
-    ContentController(ContentService content, Question.Repo questions, Paper.Repo papers, PaperQuestion.Repo paperQuestions,
-            PlayState playState, Limits limits) {
-        this.content = content;
-        this.questions = questions;
-        this.papers = papers;
-        this.paperQuestions = paperQuestions;
-        this.playState = playState;
-        this.limits = limits;
-    }
 
     @GetMapping("/subjects")
     public ResponseEntity<List<ContentService.Subject>> subjects() {

@@ -2,7 +2,12 @@
 
 GABECE / WASSCE practice app: topic quizzes, 165 past papers, hearts, XP and streaks.
 
-- `backend/` — Spring Boot 3 (Java 21, Maven): REST API under `/api`, Spring Data JPA (Hibernate) on PostgreSQL, Flyway, Spring Security + Spring Session.
+- `backend/` — Spring Boot 3 (Java 21, Maven): REST API under `/api`.
+  - Spring Data JPA (Hibernate) on PostgreSQL, with Flyway for the schema
+  - Spring Security, Spring Session (sessions in Postgres) and its OAuth2 client for Google sign-in
+  - Bean Validation for request checks, Bucket4j for rate limits shared through Postgres
+  - Lombok for constructors and accessors, springdoc-openapi for API docs, Actuator for health checks
+  - Tests use Testcontainers, so they start their own Postgres in Docker
 - `frontend/` — the React app (Vite), deployed on Vercel.
 
 ## How the two fit together
@@ -23,7 +28,7 @@ address (e.g. `https://quiz.gm`), because Google sign-in redirects there.
 ## Develop
 
 ```bash
-cp .env.example .env && docker compose up -d db     # Postgres (set DATABASE_PASSWORD first)
+cp .env.example .env && docker compose up -d db     # Postgres for running the app (tests start their own)
 cd backend && mvn spring-boot:run                     # API on :8080
 cd frontend && npm ci && npm run dev                  # app on :5173, /api proxied to :8080
 ```
@@ -41,13 +46,16 @@ Environment variables (see `.env.example`); they replace the old WordPress setti
 | `QUIZGM_APP_URL` | The frontend's public address, e.g. `https://quiz.gm` (Google sign-in redirects) |
 | `QUIZGM_CODE_SECRET` | Secret for the emailed 6-digit codes. Set it, or codes stop working after a restart |
 | `QUIZGM_ADMIN_EMAIL`, `QUIZGM_ADMIN_PASSWORD` | Creates the first staff account (role `ADMIN`) |
-| `QUIZGM_GOOGLE_CLIENT_ID`, `QUIZGM_GOOGLE_CLIENT_SECRET` | Google sign-in. Redirect URI: `<app url>/api/google/callback` |
+| `QUIZGM_GOOGLE_CLIENT_ID`, `QUIZGM_GOOGLE_CLIENT_SECRET` | Google sign-in. Redirect URI: `<app url>/api/oauth2/callback/google` |
 | `QUIZGM_TURNSTILE_SITE_KEY`, `QUIZGM_TURNSTILE_SECRET` | Cloudflare Turnstile on sign-in, sign-up and reset |
 | `QUIZGM_RESEND_API_KEY`, `QUIZGM_RESEND_FROM` | Sends the code emails through Resend |
 | `QUIZGM_LOG_EMAIL_CODES=true` | Development only: logs emails instead of sending them |
 | `COOKIE_SECURE=true`, `FORWARD_HEADERS=native` | In production, behind HTTPS and Vercel's proxy |
+| `SPRINGDOC_API_DOCS_ENABLED=false` | Hides the API docs |
 
 ## API
+
+Interactive docs: `/swagger-ui.html` on the backend. Health check for Docker or uptime monitors: `/actuator/health`.
 
 The same paths and JSON as the old `wp-json/quizgm/v1` routes, now under `/api`. Every write sends the
 CSRF token as `X-WP-Nonce`, refreshed in the `X-Quizgm-Nonce` response header.
@@ -57,4 +65,4 @@ Staff endpoints (role `ADMIN`): `GET /api/admin/users?sort=last_sign_in|joined|x
 
 ## Tests
 
-`cd backend && mvn verify` runs the API flow test against Postgres. CI runs it on every push, plus the frontend build.
+`cd backend && mvn verify` runs the API flow test (needs Docker for Testcontainers). CI runs it on every push, plus the frontend build.

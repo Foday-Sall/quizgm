@@ -12,14 +12,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Questions served to each player, their locked first choice and their 50:50 pair. */
+@RequiredArgsConstructor
 @Component
 public class PlayState {
 
     private final Served.Repo served;
-
-    PlayState(Served.Repo served) {
-        this.served = served;
-    }
 
     /** A re-served question starts again with no choice and no hint. Keeps the newest 200 per player, for a day. */
     @Transactional

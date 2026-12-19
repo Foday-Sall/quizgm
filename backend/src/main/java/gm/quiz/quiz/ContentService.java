@@ -9,6 +9,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 /** Subject and paper lists change only when content is imported, so they are cached until the next import. */
+@RequiredArgsConstructor
 @Service
 public class ContentService {
 
@@ -20,11 +21,6 @@ public class ContentService {
 
     private final Quiz.Repo quizzes;
     private final Paper.Repo papers;
-
-    ContentService(Quiz.Repo quizzes, Paper.Repo papers) {
-        this.quizzes = quizzes;
-        this.papers = papers;
-    }
 
     @Cacheable("subjects")
     public List<Subject> subjects() {
